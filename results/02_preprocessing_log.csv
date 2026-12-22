@@ -1,0 +1,9 @@
+tahap,domain,Benign,LDAP,MSSQL,NetBIOS,Syn,total
+hasil ekstraksi (benign 100%),01-12 (sumber),52344,30015,206106,19330,155499,463294
+hasil ekstraksi (benign 100%),03-11 (target),46797,18307,276055,11427,531924,884510
+sampling benign 100%,01-12 (sumber),52344,30015,206106,19330,155499,463294
+sampling benign 100%,03-11 (target),46797,18307,276055,11427,531924,884510
+hapus NaN/inf + duplikat,01-12 (sumber),50423,28788,192794,17870,155493,445368
+hapus NaN/inf + duplikat,03-11 (target),45101,16506,253110,10111,525757,850585
+hapus konflik label,01-12 (sumber),50419,27137,183807,10343,155466,427172
+hapus konflik label,03-11 (target),45095,15669,252060,9947,525661,848432
