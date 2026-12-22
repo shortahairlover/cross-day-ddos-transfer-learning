@@ -1,0 +1,9 @@
+Bagian 19 (a) | urutan latih<val<uji per kelas: True | global: 231,833 baris uji (34.16%) lebih awal dari baris latih terakhir (2018-11-03 11:30:23.037475)
+  (b1) EfficientNet_B0: latih ulang tahap 2 (516s) | test MacroF1 baru 0.98911 vs tersimpan 0.98911 | kesamaan label 100.0000% | setara: True
+  (b1) MobileNetV3_Small: latih ulang tahap 2 (457s) | test MacroF1 baru 0.98908 vs tersimpan 0.98908 | kesamaan label 100.0000% | setara: True
+  (b1) ResNet18: latih ulang tahap 2 (508s) | test MacroF1 baru 0.99286 vs tersimpan 0.99286 | kesamaan label 100.0000% | setara: True
+  (b2) EfficientNet_B0: SHAP 152s | stabilitas Spearman 0.994 | top-5 ['Fwd Packet Length Mean', 'Init_Win_bytes_forward', 'Fwd Packet Length Min', 'Idle Min', 'Idle Std']
+  (b2) MobileNetV3_Small: SHAP 117s | stabilitas Spearman 0.994 | top-5 ['Init_Win_bytes_forward', 'ACK Flag Count', 'Flow IAT Std', 'Flow IAT Mean', 'Flow IAT Max']
+  (b2) ResNet18: SHAP 93s | stabilitas Spearman 0.991 | top-5 ['Init_Win_bytes_forward', 'ACK Flag Count', 'Idle Mean', 'Fwd IAT Mean', 'Fwd IAT Max']
+Jaccard top-10: EfficientNet_B0 vs DecisionTree 0.18; EfficientNet_B0 vs AdaBoost 0.11; EfficientNet_B0 vs SVM 0.00; EfficientNet_B0 vs EfficientNet_B0 lama 32x32 (Bagian 6) 0.25; MobileNetV3_Small vs DecisionTree 0.18; MobileNetV3_Small vs AdaBoost 0.18; MobileNetV3_Small vs SVM 0.25; MobileNetV3_Small vs MobileNetV3_Small lama 32x32 (Bagian 6) 0.18; ResNet18 vs DecisionTree 0.18; ResNet18 vs AdaBoost 0.18; ResNet18 vs SVM 0.18; ResNet18 vs ResNet18 lama 32x32 (Bagian 6) 0.25
+SELESAI Bagian 19 seluruhnya (31 menit)

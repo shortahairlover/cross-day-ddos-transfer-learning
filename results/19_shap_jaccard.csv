@@ -1,0 +1,13 @@
+TL 64x64,vs,Jaccard top-10,fitur sama
+EfficientNet_B0,DecisionTree,0.17647058823529413,"Fwd Packet Length Min, Idle Std, Init_Win_bytes_forward"
+EfficientNet_B0,AdaBoost,0.1111111111111111,"Fwd Packet Length Min, Init_Win_bytes_forward"
+EfficientNet_B0,SVM,0.0,
+EfficientNet_B0,EfficientNet_B0 lama 32x32 (Bagian 6),0.25,"Avg Fwd Segment Size, Fwd Packet Length Min, Idle Max, Idle Min"
+MobileNetV3_Small,DecisionTree,0.17647058823529413,"Idle Std, Init_Win_bytes_forward, Packet Length Mean"
+MobileNetV3_Small,AdaBoost,0.17647058823529413,"ACK Flag Count, Init_Win_bytes_forward, Min Packet Length"
+MobileNetV3_Small,SVM,0.25,"ACK Flag Count, Average Packet Size, Flow IAT Mean, Packet Length Mean"
+MobileNetV3_Small,MobileNetV3_Small lama 32x32 (Bagian 6),0.17647058823529413,"ACK Flag Count, Flow IAT Mean, Min Packet Length"
+ResNet18,DecisionTree,0.17647058823529413,"Fwd Packet Length Min, Init_Win_bytes_forward, Max Packet Length"
+ResNet18,AdaBoost,0.17647058823529413,"ACK Flag Count, Fwd Packet Length Min, Init_Win_bytes_forward"
+ResNet18,SVM,0.17647058823529413,"ACK Flag Count, Flow Duration, Fwd IAT Max"
+ResNet18,ResNet18 lama 32x32 (Bagian 6),0.25,"Flow IAT Max, Idle Mean, Init_Win_bytes_forward, Max Packet Length"

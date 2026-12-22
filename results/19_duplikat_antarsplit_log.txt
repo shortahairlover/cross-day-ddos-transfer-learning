@@ -1,0 +1,12 @@
+Pemeriksaan duplikat vektor fitur antar-split | 2026-11-09 07:20 | 65 fitur ternormalisasi (data_processed), hash 64-bit per baris
+  source    : 427,172 baris, 427,107 vektor unik, duplikat di dalam split 65 (0.02%)
+  train     : 127,264 baris, 127,262 vektor unik, duplikat di dalam split 2 (0.00%)
+  validation: 42,422 baris, 42,422 vektor unik, duplikat di dalam split 0 (0.00%)
+  test      : 678,746 baris, 678,674 vektor unik, duplikat di dalam split 72 (0.01%)
+  validation yang vektornya juga ada di train: 3 / 42,422 (0.01%); label berbeda 0; per kelas {'MSSQL': 3}
+  test yang vektornya juga ada di train: 37 / 678,746 (0.01%); label berbeda 0; per kelas {'MSSQL': 24, 'LDAP': 6, 'Syn': 4, 'NetBIOS': 3}
+  test yang vektornya juga ada di validation: 11 / 678,746 (0.00%); label berbeda 0; per kelas {'MSSQL': 11}
+  train yang vektornya juga ada di source: 22,125 / 127,264 (17.39%); label berbeda 0; per kelas {'MSSQL': 19960, 'LDAP': 1158, 'NetBIOS': 946, 'Benign': 59, 'Syn': 2}
+  validation yang vektornya juga ada di source: 7,565 / 42,422 (17.83%); label berbeda 1; per kelas {'MSSQL': 6846, 'LDAP': 393, 'NetBIOS': 297, 'Benign': 29}
+  test yang vektornya juga ada di source: 74,991 / 678,746 (11.05%); label berbeda 7; per kelas {'MSSQL': 68658, 'LDAP': 4701, 'NetBIOS': 1427, 'Benign': 188, 'Syn': 17}
+  test yang vektornya ada di sumber/latih/validasi mana pun: 75,002 / 678,746 (11.05%)

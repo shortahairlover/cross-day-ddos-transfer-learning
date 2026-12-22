@@ -1,0 +1,7 @@
+split_A,split_B,baris_B,baris_B_vektor_ada_di_A,persen_B,label_berbeda_dari_A,per_kelas_B
+train,validation,42422,3,7.071802366696525e-05,0,"{""MSSQL"": 3}"
+train,test,678746,37,5.451229178514496e-05,0,"{""MSSQL"": 24, ""LDAP"": 6, ""Syn"": 4, ""NetBIOS"": 3}"
+validation,test,678746,11,1.620635701720526e-05,0,"{""MSSQL"": 11}"
+source,train,127264,22125,0.17385120693990444,0,"{""MSSQL"": 19960, ""LDAP"": 1158, ""NetBIOS"": 946, ""Benign"": 59, ""Syn"": 2}"
+source,validation,42422,7565,0.1783272830135307,1,"{""MSSQL"": 6846, ""LDAP"": 393, ""NetBIOS"": 297, ""Benign"": 29}"
+source,test,678746,74991,0.11048462900702177,7,"{""MSSQL"": 68658, ""LDAP"": 4701, ""NetBIOS"": 1427, ""Benign"": 188, ""Syn"": 17}"
