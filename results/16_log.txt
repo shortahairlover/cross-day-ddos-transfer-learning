@@ -1,0 +1,69 @@
+Bagian 16 | latih 554,436 (sumber 427,172 + latih fine-tune 127,264) | validasi 42,422 | uji 678,746 | pemeriksaan jumlah baris lolos
+=== tuning DecisionTree: 24 setelan, seed 42 ===
+  [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 1, 'criterion': 'gini'} seed=42: val MacroF1=0.99213 thr=0.140 | node 179 | latih 12s
+  [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 1, 'criterion': 'entropy'} seed=42: val MacroF1=0.99555 thr=0.960 | node 233 | latih 12s
+  [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 5, 'criterion': 'gini'} seed=42: val MacroF1=0.99131 thr=0.260 | node 181 | latih 13s
+  [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 5, 'criterion': 'entropy'} seed=42: val MacroF1=0.99580 thr=0.960 | node 219 | latih 11s
+  [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 20, 'criterion': 'gini'} seed=42: val MacroF1=0.99446 thr=0.380 | node 145 | latih 13s
+  [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 20, 'criterion': 'entropy'} seed=42: val MacroF1=0.99580 thr=0.600 | node 193 | latih 11s
+  [tuning] DecisionTree {'max_depth': 20, 'min_samples_leaf': 1, 'criterion': 'gini'} seed=42: val MacroF1=0.99411 thr=0.020 | node 519 | latih 16s
+  [tuning] DecisionTree {'max_depth': 20, 'min_samples_leaf': 1, 'criterion': 'entropy'} seed=42: val MacroF1=0.99074 thr=0.020 | node 459 | latih 12s
+  [tuning] DecisionTree {'max_depth': 20, 'min_samples_leaf': 5, 'criterion': 'gini'} seed=42: val MacroF1=0.98762 thr=0.380 | node 423 | latih 17s
+  [tuning] DecisionTree {'max_depth': 20, 'min_samples_leaf': 5, 'criterion': 'entropy'} seed=42: val MacroF1=0.99529 thr=0.240 | node 385 | latih 12s
+  [tuning] DecisionTree {'max_depth': 20, 'min_samples_leaf': 20, 'criterion': 'gini'} seed=42: val MacroF1=0.99588 thr=0.180 | node 323 | latih 17s
+  [tuning] DecisionTree {'max_depth': 20, 'min_samples_leaf': 20, 'criterion': 'entropy'} seed=42: val MacroF1=0.99697 thr=0.700 | node 289 | latih 12s
+  [tuning] DecisionTree {'max_depth': 30, 'min_samples_leaf': 1, 'criterion': 'gini'} seed=42: val MacroF1=0.99159 thr=0.020 | node 541 | latih 16s
+  [tuning] DecisionTree {'max_depth': 30, 'min_samples_leaf': 1, 'criterion': 'entropy'} seed=42: val MacroF1=0.99290 thr=0.020 | node 463 | latih 11s
+  [tuning] DecisionTree {'max_depth': 30, 'min_samples_leaf': 5, 'criterion': 'gini'} seed=42: val MacroF1=0.98762 thr=0.380 | node 423 | latih 17s
+  [tuning] DecisionTree {'max_depth': 30, 'min_samples_leaf': 5, 'criterion': 'entropy'} seed=42: val MacroF1=0.99529 thr=0.240 | node 385 | latih 12s
+  [tuning] DecisionTree {'max_depth': 30, 'min_samples_leaf': 20, 'criterion': 'gini'} seed=42: val MacroF1=0.99588 thr=0.180 | node 323 | latih 17s
+  [tuning] DecisionTree {'max_depth': 30, 'min_samples_leaf': 20, 'criterion': 'entropy'} seed=42: val MacroF1=0.99697 thr=0.700 | node 289 | latih 12s
+  [tuning] DecisionTree {'max_depth': None, 'min_samples_leaf': 1, 'criterion': 'gini'} seed=42: val MacroF1=0.99159 thr=0.020 | node 541 | latih 16s
+  [tuning] DecisionTree {'max_depth': None, 'min_samples_leaf': 1, 'criterion': 'entropy'} seed=42: val MacroF1=0.99290 thr=0.020 | node 463 | latih 12s
+  [tuning] DecisionTree {'max_depth': None, 'min_samples_leaf': 5, 'criterion': 'gini'} seed=42: val MacroF1=0.98762 thr=0.380 | node 423 | latih 16s
+  [tuning] DecisionTree {'max_depth': None, 'min_samples_leaf': 5, 'criterion': 'entropy'} seed=42: val MacroF1=0.99529 thr=0.240 | node 385 | latih 12s
+  [tuning] DecisionTree {'max_depth': None, 'min_samples_leaf': 20, 'criterion': 'gini'} seed=42: val MacroF1=0.99588 thr=0.180 | node 323 | latih 17s
+  [tuning] DecisionTree {'max_depth': None, 'min_samples_leaf': 20, 'criterion': 'entropy'} seed=42: val MacroF1=0.99697 thr=0.700 | node 289 | latih 12s
+  terpilih DecisionTree: {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} | val MacroF1 0.99697 (tertinggi 0.99697; 3 setelan dalam batas seri 0.0005)
+=== tuning AdaBoost: 13 setelan, seed 42 ===
+  [tuning] AdaBoost {'n_estimators': 50, 'learning_rate': 1.0, 'depth': 1} seed=42: val MacroF1=0.99519 thr=0.480 | node 150 | latih 72s
+  [tuning] AdaBoost {'n_estimators': 100, 'learning_rate': 0.1, 'depth': 1} seed=42: val MacroF1=0.98710 thr=0.500 | node 300 | latih 145s
+  [tuning] AdaBoost {'n_estimators': 100, 'learning_rate': 0.1, 'depth': 3} seed=42: val MacroF1=0.99615 thr=0.500 | node 1,356 | latih 391s
+  [tuning] AdaBoost {'n_estimators': 100, 'learning_rate': 0.5, 'depth': 1} seed=42: val MacroF1=0.99544 thr=0.500 | node 300 | latih 144s
+  [tuning] AdaBoost {'n_estimators': 100, 'learning_rate': 0.5, 'depth': 3} seed=42: val MacroF1=0.99731 thr=0.500 | node 1,330 | latih 391s
+  [tuning] AdaBoost {'n_estimators': 100, 'learning_rate': 1.0, 'depth': 1} seed=42: val MacroF1=0.99650 thr=0.500 | node 300 | latih 146s
+  [tuning] AdaBoost {'n_estimators': 100, 'learning_rate': 1.0, 'depth': 3} seed=42: val MacroF1=0.99650 thr=0.520 | node 1,354 | latih 397s
+  [tuning] AdaBoost {'n_estimators': 300, 'learning_rate': 0.1, 'depth': 1} seed=42: val MacroF1=0.99416 thr=0.500 | node 900 | latih 430s
+  [tuning] AdaBoost {'n_estimators': 300, 'learning_rate': 0.1, 'depth': 3} seed=42: val MacroF1=0.99649 thr=0.480 | node 3,922 | latih 1203s
+  [tuning] AdaBoost {'n_estimators': 300, 'learning_rate': 0.5, 'depth': 1} seed=42: val MacroF1=0.99639 thr=0.500 | node 900 | latih 437s
+  [tuning] AdaBoost {'n_estimators': 300, 'learning_rate': 0.5, 'depth': 3} seed=42: val MacroF1=0.99685 thr=0.520 | node 3,902 | latih 1113s
+  [tuning] AdaBoost {'n_estimators': 300, 'learning_rate': 1.0, 'depth': 1} seed=42: val MacroF1=0.99673 thr=0.500 | node 900 | latih 447s
+  [tuning] AdaBoost {'n_estimators': 300, 'learning_rate': 1.0, 'depth': 3} seed=42: val MacroF1=0.99685 thr=0.520 | node 4,084 | latih 1072s
+  terpilih AdaBoost: {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} | val MacroF1 0.99731 (tertinggi 0.99731; 3 setelan dalam batas seri 0.0005)
+=== uji akhir DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} (10 seed) ===
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=43: val MacroF1=0.99685 thr=0.700 | node 289 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=44: val MacroF1=0.99673 thr=0.600 | node 289 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=45: val MacroF1=0.99673 thr=0.600 | node 289 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=46: val MacroF1=0.99661 thr=0.600 | node 289 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=47: val MacroF1=0.99684 thr=0.600 | node 287 | latih 9s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=48: val MacroF1=0.99684 thr=0.600 | node 289 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=49: val MacroF1=0.99661 thr=0.600 | node 289 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=50: val MacroF1=0.99661 thr=0.600 | node 287 | latih 10s
+  [final] DecisionTree {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20} seed=51: val MacroF1=0.99661 thr=0.600 | node 289 | latih 10s
+=== uji akhir AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} (10 seed) ===
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=43: val MacroF1=0.99731 thr=0.500 | node 1,334 | latih 338s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=44: val MacroF1=0.99731 thr=0.500 | node 1,328 | latih 427s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=45: val MacroF1=0.99731 thr=0.500 | node 1,338 | latih 423s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=46: val MacroF1=0.99731 thr=0.500 | node 1,334 | latih 422s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=47: val MacroF1=0.99731 thr=0.500 | node 1,322 | latih 410s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=48: val MacroF1=0.99731 thr=0.500 | node 1,330 | latih 397s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=49: val MacroF1=0.99731 thr=0.500 | node 1,334 | latih 399s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=50: val MacroF1=0.99731 thr=0.500 | node 1,336 | latih 400s
+  [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=51: val MacroF1=0.99731 thr=0.500 | node 1,318 | latih 396s
+pembanding selesai (179 menit)
+pemeriksaan TL Bagian 12 lolos: prediksi tersimpan cocok dengan 12_runs.csv, 12_final_summary.csv, 12_ensemble_runs.csv
+KESIMPULAN: TL yang unggul konsisten vs AdaBoost DAN Decision Tree (berlabel, pembagian utama): ResNet18, Ensemble TL
+SHAP DecisionTree: top-5 ['Bwd Packets/s', 'URG Flag Count', 'Max Packet Length', 'Fwd Packets/s', 'Init_Win_bytes_forward']
+SHAP AdaBoost: top-5 ['ACK Flag Count', 'Min Packet Length', 'Bwd Packets/s', 'Init_Win_bytes_forward', 'Protocol']
+Jaccard top-10 vs SHAP TL Bagian 6: DecisionTree–EfficientNet_B0 0.05; DecisionTree–MobileNetV3_Small 0.05; DecisionTree–ResNet18 0.18; AdaBoost–EfficientNet_B0 0.05; AdaBoost–MobileNetV3_Small 0.18; AdaBoost–ResNet18 0.11
+SHAP selesai (17 menit) | SELESAI Bagian 16 seluruhnya (198 menit)

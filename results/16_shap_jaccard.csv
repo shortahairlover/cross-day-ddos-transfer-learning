@@ -1,0 +1,7 @@
+pembanding,TL (SHAP Bagian 6),Jaccard top-10,fitur sama
+DecisionTree,EfficientNet_B0,0.05263157894736842,Fwd Packet Length Min
+DecisionTree,MobileNetV3_Small,0.05263157894736842,Fwd Packets/s
+DecisionTree,ResNet18,0.17647058823529413,"Idle Std, Init_Win_bytes_forward, Max Packet Length"
+AdaBoost,EfficientNet_B0,0.05263157894736842,Fwd Packet Length Min
+AdaBoost,MobileNetV3_Small,0.17647058823529413,"ACK Flag Count, Fwd Packets/s, Min Packet Length"
+AdaBoost,ResNet18,0.1111111111111111,"Init_Win_bytes_forward, Min Packet Length"

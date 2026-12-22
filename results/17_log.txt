@@ -1,0 +1,31 @@
+Bagian 17 | latih 554,436 | validasi 42,422 | uji 678,746 | pemeriksaan jumlah baris lolos | γ_scale = 0.12189
+=== tuning SVM: 12 setelan, seed 42 ===
+  [tuning] SVM {'kernel': 'linear', 'C': 0.1} seed=42: val MacroF1=0.99591 thr=0.040 | konvergen True (iter 10) | latih 4s
+  [tuning] SVM {'kernel': 'linear', 'C': 1.0} seed=42: val MacroF1=0.99603 thr=0.100 | konvergen True (iter 15) | latih 5s
+  [tuning] SVM {'kernel': 'linear', 'C': 10.0} seed=42: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 8s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 0.1, 'gamma_mult': 0.1} seed=42: val MacroF1=0.99349 thr=0.720 | konvergen True (iter 12) | latih 11s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 0.1, 'gamma_mult': 1.0} seed=42: val MacroF1=0.99661 thr=0.040 | konvergen True (iter 13) | latih 11s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 0.1, 'gamma_mult': 10.0} seed=42: val MacroF1=0.99223 thr=0.020 | konvergen True (iter 9) | latih 9s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 1.0, 'gamma_mult': 0.1} seed=42: val MacroF1=0.99545 thr=0.260 | konvergen True (iter 25) | latih 16s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 1.0, 'gamma_mult': 1.0} seed=42: val MacroF1=0.99580 thr=0.020 | konvergen True (iter 22) | latih 15s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 1.0, 'gamma_mult': 10.0} seed=42: val MacroF1=0.99281 thr=0.020 | konvergen True (iter 22) | latih 14s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 10.0, 'gamma_mult': 0.1} seed=42: val MacroF1=0.99603 thr=0.020 | konvergen True (iter 62) | latih 38s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 10.0, 'gamma_mult': 1.0} seed=42: val MacroF1=0.99638 thr=0.020 | konvergen True (iter 48) | latih 30s
+  [tuning] SVM {'kernel': 'rbf_nystroem', 'C': 10.0, 'gamma_mult': 10.0} seed=42: val MacroF1=0.99465 thr=0.020 | konvergen True (iter 52) | latih 32s
+  terpilih SVM: {'C': 10.0, 'kernel': 'linear'} | val MacroF1 0.99637 (tertinggi 0.99661; 3 setelan dalam batas seri 0.0005)
+=== uji akhir SVM {'C': 10.0, 'kernel': 'linear'} (10 seed) ===
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=43: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 10s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=44: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 10s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=45: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 10s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=46: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 10s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=47: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 10s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=48: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 9s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=49: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 10s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=50: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 11s
+  [final] SVM {'C': 10.0, 'kernel': 'linear'} seed=51: val MacroF1=0.99637 thr=0.020 | konvergen True (iter 28) | latih 11s
+SVM selesai (7 menit)
+pemeriksaan lolos: prediksi TL cocok dengan 12_runs.csv & 12_final_summary.csv; DT/AdaBoost cocok dengan 16_baseline_runs.csv & 16_final_summary.csv (10 seed)
+KESIMPULAN: TL tunggal yang unggul konsisten vs AdaBoost, Decision Tree, DAN SVM (berlabel, pembagian utama): ResNet18
+SHAP SVM (LinearExplainer, persis): top-5 ['Flow Duration', 'Flow IAT Mean', 'Average Packet Size', 'Flow Packets/s', 'Packet Length Mean']
+Jaccard top-10 SVM vs: DecisionTree 0.18; AdaBoost 0.11; EfficientNet_B0 (SHAP Bagian 6) 0.11; MobileNetV3_Small (SHAP Bagian 6) 0.18; ResNet18 (SHAP Bagian 6) 0.18
+SHAP selesai (0 menit) | SELESAI Bagian 17 seluruhnya (10 menit)

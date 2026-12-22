@@ -1,0 +1,12 @@
+{
+  "DecisionTree": {
+    "criterion": "entropy",
+    "max_depth": 20,
+    "min_samples_leaf": 20
+  },
+  "AdaBoost": {
+    "depth": 3,
+    "learning_rate": 0.5,
+    "n_estimators": 100
+  }
+}
