@@ -1,4 +1,4 @@
-Bagian 16 | latih 554,436 (sumber 427,172 + latih fine-tune 127,264) | validasi 42,422 | uji 678,746 | pemeriksaan jumlah baris lolos
+Bagian 7 | latih 554,436 (sumber 427,172 + latih fine-tune 127,264) | validasi 42,422 | uji 678,746 | pemeriksaan jumlah baris lolos
 === tuning DecisionTree: 24 setelan, seed 42 ===
   [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 1, 'criterion': 'gini'} seed=42: val MacroF1=0.99213 thr=0.140 | node 179 | latih 12s
   [tuning] DecisionTree {'max_depth': 10, 'min_samples_leaf': 1, 'criterion': 'entropy'} seed=42: val MacroF1=0.99555 thr=0.960 | node 233 | latih 12s
@@ -61,9 +61,9 @@ Bagian 16 | latih 554,436 (sumber 427,172 + latih fine-tune 127,264) | validasi 
   [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=50: val MacroF1=0.99731 thr=0.500 | node 1,336 | latih 400s
   [final] AdaBoost {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100} seed=51: val MacroF1=0.99731 thr=0.500 | node 1,318 | latih 396s
 pembanding selesai (179 menit)
-pemeriksaan TL Bagian 12 lolos: prediksi tersimpan cocok dengan 12_runs.csv, 12_final_summary.csv, 12_ensemble_runs.csv
+pemeriksaan TL Bagian 6 lolos: prediksi tersimpan cocok dengan 06_runs.csv, 06_final_summary.csv, 06_ensemble_runs.csv
 KESIMPULAN: TL yang unggul konsisten vs AdaBoost DAN Decision Tree (berlabel, pembagian utama): ResNet18, Ensemble TL
 SHAP DecisionTree: top-5 ['Bwd Packets/s', 'URG Flag Count', 'Max Packet Length', 'Fwd Packets/s', 'Init_Win_bytes_forward']
 SHAP AdaBoost: top-5 ['ACK Flag Count', 'Min Packet Length', 'Bwd Packets/s', 'Init_Win_bytes_forward', 'Protocol']
-Jaccard top-10 vs SHAP TL Bagian 6: DecisionTree–EfficientNet_B0 0.05; DecisionTree–MobileNetV3_Small 0.05; DecisionTree–ResNet18 0.18; AdaBoost–EfficientNet_B0 0.05; AdaBoost–MobileNetV3_Small 0.18; AdaBoost–ResNet18 0.11
-SHAP selesai (17 menit) | SELESAI Bagian 16 seluruhnya (198 menit)
+Jaccard top-10 vs SHAP TL model awal: DecisionTree–EfficientNet_B0 0.05; DecisionTree–MobileNetV3_Small 0.05; DecisionTree–ResNet18 0.18; AdaBoost–EfficientNet_B0 0.05; AdaBoost–MobileNetV3_Small 0.18; AdaBoost–ResNet18 0.11
+SHAP selesai (17 menit) | SELESAI Bagian 7 seluruhnya (198 menit)

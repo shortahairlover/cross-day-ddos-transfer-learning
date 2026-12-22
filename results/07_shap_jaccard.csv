@@ -1,4 +1,4 @@
-pembanding,TL (SHAP Bagian 6),Jaccard top-10,fitur sama
+pembanding,TL (SHAP model awal),Jaccard top-10,fitur sama
 DecisionTree,EfficientNet_B0,0.05263157894736842,Fwd Packet Length Min
 DecisionTree,MobileNetV3_Small,0.05263157894736842,Fwd Packets/s
 DecisionTree,ResNet18,0.17647058823529413,"Idle Std, Init_Win_bytes_forward, Max Packet Length"

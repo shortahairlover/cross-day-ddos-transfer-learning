@@ -1,0 +1,6 @@
+SVM vs,Jaccard top-10,fitur sama
+DecisionTree,0.17647058823529413,"Fwd Packets/s, Packet Length Mean, Packet Length Variance"
+AdaBoost,0.1111111111111111,"ACK Flag Count, Fwd Packets/s"
+EfficientNet_B0 (SHAP model awal),0.1111111111111111,"Average Packet Size, Flow IAT Mean"
+MobileNetV3_Small (SHAP model awal),0.17647058823529413,"ACK Flag Count, Flow IAT Mean, Fwd Packets/s"
+ResNet18 (SHAP model awal),0.17647058823529413,"Average Packet Size, Flow IAT Mean, Flow Packets/s"

@@ -1,4 +1,4 @@
-Bagian 18 | torch 8 thread CPU | GPU NVIDIA GeForce RTX 4050 Laptop GPU | baris ukur: TL CPU 2,000, TL GPU 20,000, pembanding 20,000 | ulangan 3 (median) + 1 pemanasan
+Bagian 9 | torch 8 thread CPU | GPU NVIDIA GeForce RTX 4050 Laptop GPU | baris ukur: TL CPU 2,000, TL GPU 20,000, pembanding 20,000 | ulangan 3 (median) + 1 pemanasan
   EfficientNet_B0 (img 64): 4,008,829 parameter, 16.33 MB | ms/sampel CPU 1 inti 3.9202, CPU semua inti 1.1795, GPU 0.1392
   MobileNetV3_Small (img 64): 1,518,881 parameter, 6.21 MB | ms/sampel CPU 1 inti 0.8239, CPU semua inti 0.2819, GPU 0.0273
   ResNet18 (img 64): 11,177,025 parameter, 44.79 MB | ms/sampel CPU 1 inti 6.5079, CPU semua inti 1.5738, GPU 0.0658
@@ -11,4 +11,4 @@ pengukuran selesai (9 menit)
 EfficientNet_B0: Macro-F1 0.98829 | 16.33 MB | CPU 1 inti 3.9202 ms (±255 aliran/detik) | GPU 0.1392 ms (±7,182 aliran/detik)
 MobileNetV3_Small: Macro-F1 0.98995 | 6.21 MB | CPU 1 inti 0.8239 ms (±1,214 aliran/detik) | GPU 0.0273 ms (±36,669 aliran/detik)
 ResNet18: Macro-F1 0.99041 | 44.79 MB | CPU 1 inti 6.5079 ms (±154 aliran/detik) | GPU 0.0658 ms (±15,199 aliran/detik)
-SELESAI Bagian 18 (9 menit)
+SELESAI Bagian 9 (9 menit)
