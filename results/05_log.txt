@@ -1,0 +1,30 @@
+Matriks: (1, 9, 9) dari 65 fitur (+16 padding nol) | sumber 427,172 | fine-tune 169,686 | uji 678,746 | device cuda
+MobileNetV3_Small: 1,518,881 parameter
+ResNet18: 11,177,025 parameter
+EfficientNet_B0: 4,008,829 parameter
+grid: {'lr': [0.001, 0.0003], 'mode': ['full', 'head'], 'img_size': [32]}
+=== MobileNetV3_Small ===
+  {'lr': 0.001, 'mode': 'full', 'img_size': 32}: F1=0.99941±0.00011 FPR=0.0008 (467s)
+  {'lr': 0.001, 'mode': 'head', 'img_size': 32}: F1=0.99723±0.00026 FPR=0.0104 (185s)
+  {'lr': 0.0003, 'mode': 'full', 'img_size': 32}: F1=0.99950±0.00012 FPR=0.0007 (464s)
+  {'lr': 0.0003, 'mode': 'head', 'img_size': 32}: F1=0.99625±0.00031 FPR=0.0152 (184s)
+  terbaik: {'lr': 0.0003, 'mode': 'full', 'img_size': 32}
+  tahap 1 (sumber saja): F1=0.91299 FPR=0.0105 (114s)
+  tahap 2 (fine-tune):   F1=0.99825 FPR=0.0004 (45s)
+=== ResNet18 ===
+  {'lr': 0.001, 'mode': 'full', 'img_size': 32}: F1=0.99956±0.00006 FPR=0.0011 (395s)
+  {'lr': 0.001, 'mode': 'head', 'img_size': 32}: F1=0.99148±0.00029 FPR=0.0251 (170s)
+  {'lr': 0.0003, 'mode': 'full', 'img_size': 32}: F1=0.99952±0.00007 FPR=0.0010 (395s)
+  {'lr': 0.0003, 'mode': 'head', 'img_size': 32}: F1=0.98901±0.00021 FPR=0.0748 (170s)
+  terbaik: {'lr': 0.001, 'mode': 'full', 'img_size': 32}
+  tahap 1 (sumber saja): F1=0.98842 FPR=0.0098 (97s)
+  tahap 2 (fine-tune):   F1=0.99864 FPR=0.0007 (38s)
+=== EfficientNet_B0 ===
+  {'lr': 0.001, 'mode': 'full', 'img_size': 32}: F1=0.99960±0.00007 FPR=0.0006 (1162s)
+  {'lr': 0.001, 'mode': 'head', 'img_size': 32}: F1=0.97781±0.00032 FPR=0.0743 (528s)
+  {'lr': 0.0003, 'mode': 'full', 'img_size': 32}: F1=0.99961±0.00009 FPR=0.0008 (1161s)
+  {'lr': 0.0003, 'mode': 'head', 'img_size': 32}: F1=0.97747±0.00022 FPR=0.1353 (528s)
+  terbaik: {'lr': 0.0003, 'mode': 'full', 'img_size': 32}
+  tahap 1 (sumber saja): F1=0.57982 FPR=0.0109 (285s)
+  tahap 2 (fine-tune):   F1=0.99816 FPR=0.0007 (113s)
+SELESAI

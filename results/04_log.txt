@@ -1,0 +1,11 @@
+Matriks: (1, 9, 9) dari 65 fitur (+16 padding nol) | sumber 427,172 | fine-tune 169,686 | uji 678,746 | device cuda
+CNN_ringan: 19,073 parameter | grid: {'lr': [0.001, 0.003], 'mode': ['full'], 'channels': [(32, 64), (64, 128)]}
+=== CNN_ringan ===
+  {'lr': 0.001, 'mode': 'full', 'channels': (32, 64)}: F1=0.99836±0.00016 FPR=0.0021 (105s)
+  {'lr': 0.001, 'mode': 'full', 'channels': (64, 128)}: F1=0.99864±0.00016 FPR=0.0018 (135s)
+  {'lr': 0.003, 'mode': 'full', 'channels': (32, 64)}: F1=0.99859±0.00016 FPR=0.0018 (109s)
+  {'lr': 0.003, 'mode': 'full', 'channels': (64, 128)}: F1=0.99872±0.00015 FPR=0.0015 (136s)
+  terbaik: {'lr': 0.003, 'mode': 'full', 'channels': (64, 128)}
+  tahap 1 (sumber saja): F1=0.98882 FPR=0.0054 (34s)
+  tahap 2 (fine-tune):   F1=0.99742 FPR=0.0010 (7s)
+SELESAI

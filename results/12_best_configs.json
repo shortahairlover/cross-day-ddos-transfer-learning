@@ -1,0 +1,68 @@
+{
+  "EfficientNet_B0": {
+    "cfg": {
+      "arch": "EfficientNet_B0",
+      "img": 64,
+      "lr_src": 0.001,
+      "src_ep": 15,
+      "dropout": 0.2,
+      "wd": 0.0001,
+      "ft_factor": 0.1,
+      "ft_strategy": "gradual",
+      "order": "asli"
+    },
+    "ext": {
+      "replay_frac": 0.0,
+      "w_t": 1.0,
+      "l2sp": 0.0,
+      "focal_gamma": 0.0,
+      "attack_w": false
+    },
+    "kind": "ft",
+    "lam": 0.0
+  },
+  "MobileNetV3_Small": {
+    "cfg": {
+      "arch": "MobileNetV3_Small",
+      "img": 64,
+      "lr_src": 0.0003,
+      "src_ep": 15,
+      "dropout": 0.2,
+      "wd": 0.0001,
+      "ft_factor": 0.1,
+      "ft_strategy": "gradual",
+      "order": "asli"
+    },
+    "ext": {
+      "replay_frac": 0.5,
+      "w_t": 3.0,
+      "l2sp": 0.01,
+      "focal_gamma": 0.0,
+      "attack_w": false
+    },
+    "kind": "ft",
+    "lam": 0.0
+  },
+  "ResNet18": {
+    "cfg": {
+      "arch": "ResNet18",
+      "img": 64,
+      "lr_src": 0.0003,
+      "src_ep": 15,
+      "dropout": 0.2,
+      "wd": 0.0001,
+      "ft_factor": 0.1,
+      "ft_strategy": "full",
+      "order": "asli"
+    },
+    "ext": {
+      "replay_frac": 0.5,
+      "w_t": 3.0,
+      "l2sp": 0.001,
+      "focal_gamma": 0.0,
+      "attack_w": false
+    },
+    "kind": "ft",
+    "lam": 0.0
+  }
+}

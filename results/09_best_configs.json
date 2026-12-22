@@ -1,0 +1,35 @@
+{
+  "EfficientNet_B0": {
+    "arch": "EfficientNet_B0",
+    "img": 64,
+    "lr_src": 0.001,
+    "src_ep": 15,
+    "dropout": 0.2,
+    "wd": 0.0001,
+    "ft_factor": 0.1,
+    "ft_strategy": "gradual",
+    "order": "asli"
+  },
+  "MobileNetV3_Small": {
+    "arch": "MobileNetV3_Small",
+    "img": 64,
+    "lr_src": 0.0003,
+    "src_ep": 15,
+    "dropout": 0.2,
+    "wd": 0.0001,
+    "ft_factor": 0.1,
+    "ft_strategy": "gradual",
+    "order": "asli"
+  },
+  "ResNet18": {
+    "arch": "ResNet18",
+    "img": 64,
+    "lr_src": 0.0003,
+    "src_ep": 15,
+    "dropout": 0.2,
+    "wd": 0.0001,
+    "ft_factor": 0.1,
+    "ft_strategy": "full",
+    "order": "asli"
+  }
+}

@@ -1,0 +1,4 @@
+model,konfigurasi,n_parameter,ukuran_MB,epoch fine-tune terbaik (rata-rata),threshold (rata-rata),waktu latih per seed (menit)
+EfficientNet_B0,"img 64, epoch sumber 15, lr 0.001, ft×0.1 gradual, dropout 0.2, wd 0.0001, urutan asli",4008829,16.336222,6.1,0.596,37.302445439894996
+MobileNetV3_Small,"img 64, epoch sumber 15, lr 0.0003, ft×0.1 gradual, dropout 0.2, wd 0.0001, urutan asli",1518881,6.21319,5.6,0.526,10.472399543523787
+ResNet18,"img 64, epoch sumber 15, lr 0.0003, ft×0.1 full, dropout 0.2, wd 0.0001, urutan asli",11177025,44.790266,3.8,0.534,16.201719750563303
