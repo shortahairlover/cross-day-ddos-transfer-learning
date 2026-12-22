@@ -1,0 +1,24 @@
+# data & models
+data_raw/
+data_interim/
+data_processed/
+models/
+*.parquet
+*.pt
+*.pkl
+*.npy
+*.npz
+
+# environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# documents
+*.docx
+*.doc
+*.pdf
+*.pptx
+*.ppt
+*.xlsx
+*.zip
