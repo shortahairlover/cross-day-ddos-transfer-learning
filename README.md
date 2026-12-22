@@ -29,7 +29,7 @@ Sources: `results/08_final_summary.csv` and `results/09_efisiensi.csv`.
 
 ## Scope
 
-This repository covers the experiments reported in the paper. Other experiments from the wider project, including additional baseline models, are not included. The results above therefore compare the CNNs only with the three baselines listed.
+This repository covers the experiments reported in the paper. The CNNs are compared with the three baselines listed above.
 
 ## Structure
 
