@@ -1,0 +1,4 @@
+arch,A,B,n_seed,selisih_macro_f1_mean,ci95,seed_A_menang,p_wilcoxon
+EfficientNet_B0,"+ replay (r=0.5, w_t=1.0)","dua tahap, konfigurasi final (tanpa replay & L2-SP)",10,0.002421052256884626,0.0027309195721130345,8,0.16015625
+EfficientNet_B0,+ L2-SP (lambda=0.001),"dua tahap, konfigurasi final (tanpa replay & L2-SP)",10,-0.0005915378790305792,0.0028163870051241702,4,0.625
+EfficientNet_B0,"+ replay + L2-SP (r=0.5, w_t=1.0, lambda=0.001)","dua tahap, konfigurasi final (tanpa replay & L2-SP)",10,0.0027555598055898577,0.001617421341210515,8,0.013671875

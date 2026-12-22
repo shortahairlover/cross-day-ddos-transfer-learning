@@ -1,0 +1,9 @@
+arch,A,B,n_seed,selisih_macro_f1_mean,ci95,seed_A_menang,p_wilcoxon
+MobileNetV3_Small,"dua tahap, konfigurasi final (paper)",pooled (ImageNet → sumber+target sekaligus),10,-0.0009876685165197906,0.004725786955751016,3,0.625
+MobileNetV3_Small,dua tahap tanpa replay & L2-SP (sequential),pooled (ImageNet → sumber+target sekaligus),10,-0.003495264718804225,0.005913064131810331,3,0.232421875
+MobileNetV3_Small,target-only (ImageNet→target),pooled (ImageNet → sumber+target sekaligus),10,-0.01049024547696965,0.003669865820313496,0,0.001953125
+ResNet18,"dua tahap, konfigurasi final (paper)",pooled (ImageNet → sumber+target sekaligus),10,-0.0005351155650018091,0.003569549741977102,3,0.6953125
+ResNet18,dua tahap tanpa replay & L2-SP (sequential),pooled (ImageNet → sumber+target sekaligus),10,-0.0006926945275105622,0.0048385754795079675,3,0.76953125
+ResNet18,target-only (ImageNet→target),pooled (ImageNet → sumber+target sekaligus),10,-0.007566439536457814,0.004883322305753116,2,0.009765625
+EfficientNet_B0,"dua tahap, konfigurasi final (paper)",pooled (ImageNet → sumber+target sekaligus),10,-0.0015067567586871556,0.003280367240199145,3,0.275390625
+EfficientNet_B0,target-only (ImageNet→target),pooled (ImageNet → sumber+target sekaligus),10,-0.005792010486998922,0.0035188208242284257,2,0.013671875

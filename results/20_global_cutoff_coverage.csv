@@ -1,0 +1,6 @@
+attack,uji_total,uji_setelah_batas,persen_setelah_batas,kelas_ada_di_latih_target
+Benign,36076,26380,0.7312340614258787,True
+LDAP,12535,0,0.0,True
+MSSQL,201648,0,0.0,True
+NetBIOS,7958,0,0.0,True
+Syn,420529,420529,1.0,True

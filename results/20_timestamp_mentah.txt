@@ -1,0 +1,30 @@
+Contoh Timestamp mentah CIC-DDoS2019 | 2026-12-10 14:28 | parsing Bagian 1: str.strip() lalu pd.to_datetime(format='ISO8601')
+  01-12/DrDoS_DNS.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 10:51:39.813448', '2018-12-01 10:51:39.820842', '2018-12-01 10:51:39.852499']; Label = ['DrDoS_DNS', 'DrDoS_DNS', 'DrDoS_DNS']
+  01-12/DrDoS_LDAP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 11:22:40.254769', '2018-12-01 11:22:40.255361', '2018-12-01 11:22:40.255568']; Label = ['DrDoS_LDAP', 'DrDoS_LDAP', 'DrDoS_LDAP']
+  01-12/DrDoS_MSSQL.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 11:32:32.915441', '2018-12-01 11:32:32.915442', '2018-12-01 11:32:32.915578']; Label = ['DrDoS_MSSQL', 'DrDoS_MSSQL', 'DrDoS_MSSQL']
+  01-12/DrDoS_NetBIOS.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 11:47:08.463789', '2018-12-01 11:47:08.464316', '2018-12-01 11:47:08.464472']; Label = ['DrDoS_NetBIOS', 'DrDoS_NetBIOS', 'DrDoS_NetBIOS']
+  01-12/DrDoS_NTP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 09:17:11.183810', '2018-12-01 09:17:11.205636', '2018-12-01 09:17:12.634569']; Label = ['DrDoS_NTP', 'DrDoS_NTP', 'BENIGN']
+  01-12/DrDoS_SNMP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 12:00:13.902782', '2018-12-01 12:00:13.902785', '2018-12-01 12:00:13.903230']; Label = ['DrDoS_SNMP', 'DrDoS_SNMP', 'DrDoS_SNMP']
+  01-12/DrDoS_SSDP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 12:23:13.663425', '2018-12-01 12:23:13.663475', '2018-12-01 12:23:13.663526']; Label = ['DrDoS_SSDP', 'DrDoS_SSDP', 'DrDoS_SSDP']
+  01-12/DrDoS_UDP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 12:36:57.628026', '2018-12-01 12:36:57.628076', '2018-12-01 12:36:57.628164']; Label = ['DrDoS_UDP', 'DrDoS_UDP', 'DrDoS_UDP']
+  01-12/Syn.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 13:30:30.741451', '2018-12-01 13:30:30.741452', '2018-12-01 13:30:30.741501']; Label = ['Syn', 'Syn', 'Syn']
+  01-12/TFTP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 13:34:27.403713', '2018-12-01 13:34:27.404124', '2018-12-01 13:34:27.404125']; Label = ['TFTP', 'TFTP', 'TFTP']
+  01-12/UDPLag.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 13:04:45.928673', '2018-12-01 13:04:45.928913', '2018-12-01 13:04:45.928915']; Label = ['UDP-lag', 'UDP-lag', 'UDP-lag']
+  03-11/LDAP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 10:09:00.565557', '2018-11-03 10:09:00.565559', '2018-11-03 10:09:00.565608']; Label = ['NetBIOS', 'NetBIOS', 'NetBIOS']
+  03-11/MSSQL.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 10:29:52.072724', '2018-11-03 10:29:52.072729', '2018-11-03 10:29:52.072825']; Label = ['LDAP', 'LDAP', 'LDAP']
+  03-11/NetBIOS.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 10:01:48.920574', '2018-11-03 10:01:48.920625', '2018-11-03 10:01:48.920685']; Label = ['NetBIOS', 'NetBIOS', 'NetBIOS']
+  03-11/Portmap.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 09:18:16.964447', '2018-11-03 09:18:18.506537', '2018-11-03 09:18:18.610576']; Label = ['BENIGN', 'BENIGN', 'BENIGN']
+  03-11/Syn.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 11:36:28.607338', '2018-11-03 11:36:28.607339', '2018-11-03 11:36:28.607388']; Label = ['Syn', 'Syn', 'Syn']
+  03-11/UDP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 10:42:57.176671', '2018-11-03 10:42:57.176673', '2018-11-03 10:42:57.176727']; Label = ['MSSQL', 'MSSQL', 'MSSQL']
+  03-11/UDPLag.csv: kolom 'Timestamp' 3 baris pertama = ['2018-11-03 11:01:43.652742', '2018-11-03 11:01:43.653107', '2018-11-03 11:01:43.653383']; Label = ['UDP', 'UDP', 'UDP']
+  Rentang waktu per kelas per hari (results/01_time_ranges.csv):
+    hari=01-12, Label=Benign, mulai=2018-12-01 09:17:12.634569, selesai=2018-12-01 17:16:14.083453, n=52344
+    hari=01-12, Label=LDAP, mulai=2018-12-01 11:22:40.254769, selesai=2018-12-01 11:32:32.891404, n=30015
+    hari=01-12, Label=MSSQL, mulai=2018-12-01 11:32:32.915441, selesai=2018-12-01 11:47:08.453325, n=206106
+    hari=01-12, Label=NetBIOS, mulai=2018-12-01 11:47:08.463789, selesai=2018-12-01 12:00:13.763370, n=19330
+    hari=01-12, Label=Syn, mulai=2018-12-01 13:30:30.741451, selesai=2018-12-01 13:34:27.373990, n=155499
+    hari=03-11, Label=Benign, mulai=2018-11-03 09:18:16.964447, selesai=2018-11-03 17:36:33.932896, n=46797
+    hari=03-11, Label=LDAP, mulai=2018-11-03 10:19:10.280344, selesai=2018-11-03 10:31:52.425957, n=18307
+    hari=03-11, Label=MSSQL, mulai=2018-11-03 10:32:02.303912, selesai=2018-11-03 10:51:59.908240, n=276055
+    hari=03-11, Label=NetBIOS, mulai=2018-11-03 10:01:48.920574, selesai=2018-11-03 10:18:39.121734, n=11427
+    hari=03-11, Label=Syn, mulai=2018-11-03 11:28:00.424130, selesai=2018-11-03 17:36:28.934091, n=531924

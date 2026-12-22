@@ -1,0 +1,25 @@
+pertanyaan,A,B,n_seed,selisih_macro_f1_mean,ci95,seed_A_menang,p_wilcoxon
+manfaat fine-tune target,"EfficientNet_B0 | dua tahap, konfigurasi final (paper)",EfficientNet_B0 | source-only (tanpa fine-tune),10,0.03674867854538649,0.018004504811781914,10,0.001953125
+manfaat tahap sumber 01-12,"EfficientNet_B0 | dua tahap, konfigurasi final (paper)",EfficientNet_B0 | target-only (ImageNet→target),10,0.004285253728311756,0.0034560016222230094,8,0.02734375
+manfaat bobot ImageNet (vs CNN dari nol),"EfficientNet_B0 | dua tahap, konfigurasi final (paper)",CNN ringan dari nol | dua tahap,10,0.010154437354343859,0.002772759250936526,10,0.001953125
+manfaat fine-tune target,"MobileNetV3_Small | dua tahap, konfigurasi final (paper)",MobileNetV3_Small | source-only (tanpa fine-tune),10,0.016403557007773295,0.013799910383727462,9,0.013671875
+manfaat tahap sumber 01-12,"MobileNetV3_Small | dua tahap, konfigurasi final (paper)",MobileNetV3_Small | target-only (ImageNet→target),10,0.009502576960449904,0.003306655580072569,10,0.001953125
+manfaat bobot ImageNet (vs CNN dari nol),"MobileNetV3_Small | dua tahap, konfigurasi final (paper)",CNN ringan dari nol | dua tahap,10,0.011820685077783322,0.0035642301383897283,10,0.001953125
+manfaat fine-tune target,"ResNet18 | dua tahap, konfigurasi final (paper)",ResNet18 | source-only (tanpa fine-tune),10,0.009043200443336674,0.004625269598851918,10,0.001953125
+manfaat tahap sumber 01-12,"ResNet18 | dua tahap, konfigurasi final (paper)",ResNet18 | target-only (ImageNet→target),10,0.007031323971456005,0.0037933729811201818,9,0.005859375
+manfaat bobot ImageNet (vs CNN dari nol),"ResNet18 | dua tahap, konfigurasi final (paper)",CNN ringan dari nol | dua tahap,10,0.01227778375351687,0.0021153366822555357,10,0.001953125
+efek replay saja,MobileNetV3_Small | replay saja,MobileNetV3_Small | tanpa replay & L2-SP,10,0.002838584036454228,0.0036785313527046234,7,0.16015625
+efek L2-SP saja,MobileNetV3_Small | L2-SP saja,MobileNetV3_Small | tanpa replay & L2-SP,10,0.0009673409949507827,0.004114895456795384,6,0.556640625
+efek replay + L2-SP (final),MobileNetV3_Small | replay + L2-SP (final),MobileNetV3_Small | tanpa replay & L2-SP,10,0.002507596202284479,0.004305450654569049,7,0.232421875
+efek replay saja,ResNet18 | replay saja,ResNet18 | tanpa replay & L2-SP,10,0.0013005500836043016,0.0029329281442161954,7,0.275390625
+efek L2-SP saja,ResNet18 | L2-SP saja,ResNet18 | tanpa replay & L2-SP,10,-7.930835093923338e-05,0.0028270394866089887,3,0.6953125
+efek replay + L2-SP (final),ResNet18 | replay + L2-SP (final),ResNet18 | tanpa replay & L2-SP,10,0.00015757896250875313,0.001863672186394604,6,0.76953125
+TL vs pembanding pada budget 5%,EfficientNet_B0,DecisionTree,10,0.0077626164102458815,0.001415821267379056,10,0.001953125
+TL vs pembanding pada budget 5%,EfficientNet_B0,AdaBoost,10,0.009411198529870924,0.0014055743569108578,10,0.001953125
+TL vs pembanding pada budget 5%,EfficientNet_B0,SVM,10,0.0191780999197933,0.0014057039075038682,10,0.001953125
+TL vs pembanding pada budget 5%,MobileNetV3_Small,DecisionTree,10,0.008035890757189867,0.0020553699321625455,10,0.001953125
+TL vs pembanding pada budget 5%,MobileNetV3_Small,AdaBoost,10,0.009684472876814908,0.0020700349946363434,10,0.001953125
+TL vs pembanding pada budget 5%,MobileNetV3_Small,SVM,10,0.019451374266737285,0.0020702965368495046,10,0.001953125
+TL vs pembanding pada budget 5%,ResNet18,DecisionTree,10,0.008905247012609785,0.001264680804245273,10,0.001953125
+TL vs pembanding pada budget 5%,ResNet18,AdaBoost,10,0.010553829132234826,0.001268885508301977,10,0.001953125
+TL vs pembanding pada budget 5%,ResNet18,SVM,10,0.020320730522157205,0.0012690217439507356,10,0.001953125

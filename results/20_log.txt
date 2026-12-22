@@ -1,0 +1,438 @@
+Bagian 20 | QUICK=False | latih fine-tune 127,264 (penuh) / 42,421 (sepertiga, 5.00% hari target) | validasi 42,422 | uji 678,746
+  [cek_setara] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.01 seed=42: val MacroF1=0.99906 (ep 8, thr 0.660) | uji MacroF1=0.98908 (426s)
+  cek kesetaraan finetune20 vs Bagian 12: uji MacroF1 0.98908 vs 0.98908 | kesamaan label 100.0000%
+(A7) prediksi tersimpan dimuat & diperiksa: EfficientNet_B0 10 seed, MobileNetV3_Small 10 seed, ResNet18 10 seed, DecisionTree 10 seed, AdaBoost 10 seed, SVM 10 seed
+Contoh Timestamp mentah CIC-DDoS2019 | 2026-12-10 14:28 | parsing Bagian 1: str.strip() lalu pd.to_datetime(format='ISO8601')
+  01-12/DrDoS_DNS.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 10:51:39.813448', '2018-12-01 10:51:39.820842', '2018-12-01 10:51:39.852499']; Label = ['DrDoS_DNS', 'DrDoS_DNS', 'DrDoS_DNS']
+  01-12/DrDoS_LDAP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 11:22:40.254769', '2018-12-01 11:22:40.255361', '2018-12-01 11:22:40.255568']; Label = ['DrDoS_LDAP', 'DrDoS_LDAP', 'DrDoS_LDAP']
+  01-12/DrDoS_MSSQL.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 11:32:32.915441', '2018-12-01 11:32:32.915442', '2018-12-01 11:32:32.915578']; Label = ['DrDoS_MSSQL', 'DrDoS_MSSQL', 'DrDoS_MSSQL']
+  01-12/DrDoS_NetBIOS.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 11:47:08.463789', '2018-12-01 11:47:08.464316', '2018-12-01 11:47:08.464472']; Label = ['DrDoS_NetBIOS', 'DrDoS_NetBIOS', 'DrDoS_NetBIOS']
+  01-12/DrDoS_NTP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 09:17:11.183810', '2018-12-01 09:17:11.205636', '2018-12-01 09:17:12.634569']; Label = ['DrDoS_NTP', 'DrDoS_NTP', 'BENIGN']
+  01-12/DrDoS_SNMP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 12:00:13.902782', '2018-12-01 12:00:13.902785', '2018-12-01 12:00:13.903230']; Label = ['DrDoS_SNMP', 'DrDoS_SNMP', 'DrDoS_SNMP']
+  01-12/DrDoS_SSDP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 12:23:13.663425', '2018-12-01 12:23:13.663475', '2018-12-01 12:23:13.663526']; Label = ['DrDoS_SSDP', 'DrDoS_SSDP', 'DrDoS_SSDP']
+  01-12/DrDoS_UDP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 12:36:57.628026', '2018-12-01 12:36:57.628076', '2018-12-01 12:36:57.628164']; Label = ['DrDoS_UDP', 'DrDoS_UDP', 'DrDoS_UDP']
+  01-12/Syn.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 13:30:30.741451', '2018-12-01 13:30:30.741452', '2018-12-01 13:30:30.741501']; Label = ['Syn', 'Syn', 'Syn']
+  01-12/TFTP.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 13:34:27.403713', '2018-12-01 13:34:27.404124', '2018-12-01 13:34:27.404125']; Label = ['TFTP', 'TFTP', 'TFTP']
+  01-12/UDPLag.csv: kolom 'Timestamp' 3 baris pertama = ['2018-12-01 13:04:45.928673', '2018-12-01 13:04:45.928913', '2018-12-01 13:04:45.928915']; Label = ['UDP-lag', 'UDP-lag', 'UDP-lag']
+(A7-2) batas global = 2018-11-03 11:30:31.163079 | baris uji setelah batas 446,909 / 678,746 (65.84%) | per kelas: Benign 26,380, LDAP 0, MSSQL 0, NetBIOS 0, Syn 420,529
+(A7-3) baris uji dibuang (duplikat sumber/latih/validasi): 75,002 (11.05%); duplikat latih/validasi target saja: 48
+(A7-4) error per jam (Syn, rata-rata 10 seed):
+model  AdaBoost  DecisionTree  EfficientNet_B0  MobileNetV3_Small  ResNet18    SVM  n_baris
+jam                                                                                        
+11:00     114.0         231.3             89.0               80.5      79.1  461.0   416816
+12:00     346.0         245.2            253.4              218.2     208.6  411.0      623
+13:00     374.0         173.2            238.8              195.1     183.0  491.0      731
+14:00     336.0         191.3            231.3              193.4     181.0  451.0      645
+15:00     298.0         126.2            182.4              150.6     138.4  404.0      595
+16:00     332.0         153.0            200.6              160.7     147.3  431.0      646
+17:00     264.0         138.0            177.3              141.2     131.7  351.0      473
+(A7-5) bootstrap blok 5min (92 blok, B=2000):
+               TL   pembanding  selisih_macro_f1  ci95_blok_lo  ci95_blok_hi  konsisten_unggul_blok  n_blok panjang_blok    B
+  EfficientNet_B0 DecisionTree           0.00051      -0.00152       0.00233                  False      92         5min 2000
+  EfficientNet_B0     AdaBoost           0.00590       0.00482       0.00801                   True      92         5min 2000
+  EfficientNet_B0          SVM           0.01385       0.01115       0.01829                   True      92         5min 2000
+MobileNetV3_Small DecisionTree           0.00218       0.00072       0.00397                   True      92         5min 2000
+MobileNetV3_Small     AdaBoost           0.00757       0.00612       0.01027                   True      92         5min 2000
+MobileNetV3_Small          SVM           0.01552       0.01250       0.02043                   True      92         5min 2000
+         ResNet18 DecisionTree           0.00264       0.00114       0.00456                   True      92         5min 2000
+         ResNet18     AdaBoost           0.00802       0.00642       0.01104                   True      92         5min 2000
+         ResNet18          SVM           0.01597       0.01293       0.02109                   True      92         5min 2000
+=== A2 source-only ===
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.93673 (ep 0, thr 0.003) | uji MacroF1=0.91568 (72s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.90823 (ep 0, thr 0.000) | uji MacroF1=0.93559 (72s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.98893 (ep 0, thr 0.500) | uji MacroF1=0.97013 (75s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.93993 (ep 0, thr 0.002) | uji MacroF1=0.95449 (76s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.94949 (ep 0, thr 0.053) | uji MacroF1=0.92014 (77s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.91579 (ep 0, thr 0.000) | uji MacroF1=0.93058 (76s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.97923 (ep 0, thr 0.080) | uji MacroF1=0.97809 (77s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99424 (ep 0, thr 0.640) | uji MacroF1=0.98387 (78s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99061 (ep 0, thr 0.320) | uji MacroF1=0.97300 (77s)
+  [A2_source_only] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.96311 (ep 0, thr 0.020) | uji MacroF1=0.95382 (77s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.97605 (ep 0, thr 0.100) | uji MacroF1=0.96381 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99531 (ep 0, thr 0.760) | uji MacroF1=0.98898 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.97598 (ep 0, thr 0.020) | uji MacroF1=0.93191 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.97365 (ep 0, thr 0.040) | uji MacroF1=0.95454 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99039 (ep 0, thr 0.620) | uji MacroF1=0.97491 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.98918 (ep 0, thr 0.340) | uji MacroF1=0.98122 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99415 (ep 0, thr 0.980) | uji MacroF1=0.98856 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99685 (ep 0, thr 0.940) | uji MacroF1=0.99131 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99160 (ep 0, thr 0.380) | uji MacroF1=0.97952 (19s)
+  [A2_source_only] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.98940 (ep 0, thr 0.300) | uji MacroF1=0.98075 (19s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.98988 (ep 0, thr 0.080) | uji MacroF1=0.98420 (39s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.98832 (ep 0, thr 0.120) | uji MacroF1=0.97450 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99382 (ep 0, thr 0.420) | uji MacroF1=0.97402 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99565 (ep 0, thr 0.260) | uji MacroF1=0.98872 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.98617 (ep 0, thr 0.200) | uji MacroF1=0.97192 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99450 (ep 0, thr 0.340) | uji MacroF1=0.98428 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99637 (ep 0, thr 0.600) | uji MacroF1=0.98791 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99355 (ep 0, thr 0.540) | uji MacroF1=0.98854 (41s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99427 (ep 0, thr 0.580) | uji MacroF1=0.98421 (38s)
+  [A2_source_only] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.98497 (ep 0, thr 0.080) | uji MacroF1=0.97538 (38s)
+=== A6 CNN dari nol ===
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99813 (ep 14, thr 0.240) | uji MacroF1=0.98262 (78s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99767 (ep 7, thr 0.520) | uji MacroF1=0.97119 (58s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99778 (ep 14, thr 0.260) | uji MacroF1=0.97856 (69s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99755 (ep 7, thr 0.620) | uji MacroF1=0.97812 (57s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99778 (ep 16, thr 0.140) | uji MacroF1=0.97860 (74s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99766 (ep 5, thr 0.380) | uji MacroF1=0.97835 (55s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99767 (ep 6, thr 0.520) | uji MacroF1=0.97804 (56s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99767 (ep 10, thr 0.300) | uji MacroF1=0.97823 (64s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99789 (ep 16, thr 0.200) | uji MacroF1=0.97908 (73s)
+  [A6_cnn_nol] CNN_ringan init=cnn budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99778 (ep 7, thr 0.440) | uji MacroF1=0.97853 (57s)
+=== A4 budget sepertiga: TL ===
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99918 (ep 9, thr 0.840) | uji MacroF1=0.99086 (288s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99813 (ep 6, thr 0.380) | uji MacroF1=0.99225 (235s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99836 (ep 6, thr 0.980) | uji MacroF1=0.99039 (233s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99883 (ep 4, thr 0.840) | uji MacroF1=0.99105 (198s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99859 (ep 6, thr 0.620) | uji MacroF1=0.99110 (234s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99895 (ep 8, thr 0.900) | uji MacroF1=0.99039 (271s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99824 (ep 4, thr 0.680) | uji MacroF1=0.99107 (199s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99883 (ep 8, thr 0.800) | uji MacroF1=0.99240 (270s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99824 (ep 4, thr 0.420) | uji MacroF1=0.98535 (199s)
+  [A4_budget_kecil] EfficientNet_B0 init=source budget=sepertiga replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99848 (ep 10, thr 0.760) | uji MacroF1=0.99121 (308s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=42: val MacroF1=0.99766 (ep 3, thr 0.340) | uji MacroF1=0.99139 (141s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=43: val MacroF1=0.99778 (ep 4, thr 0.480) | uji MacroF1=0.99225 (159s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=44: val MacroF1=0.99719 (ep 8, thr 0.780) | uji MacroF1=0.98359 (205s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=45: val MacroF1=0.99836 (ep 5, thr 0.400) | uji MacroF1=0.99218 (126s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=46: val MacroF1=0.99836 (ep 5, thr 0.480) | uji MacroF1=0.98814 (126s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=47: val MacroF1=0.99777 (ep 4, thr 0.320) | uji MacroF1=0.99166 (111s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=48: val MacroF1=0.99824 (ep 3, thr 0.340) | uji MacroF1=0.99195 (100s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=49: val MacroF1=0.99731 (ep 6, thr 0.860) | uji MacroF1=0.99220 (140s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=50: val MacroF1=0.99871 (ep 7, thr 0.540) | uji MacroF1=0.99326 (154s)
+  [A4_budget_kecil] MobileNetV3_Small init=source budget=sepertiga replay=0.5 l2sp=0.01 seed=51: val MacroF1=0.99754 (ep 3, thr 0.760) | uji MacroF1=0.99218 (98s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=42: val MacroF1=0.99871 (ep 3, thr 0.420) | uji MacroF1=0.99295 (140s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=43: val MacroF1=0.99801 (ep 4, thr 0.600) | uji MacroF1=0.99124 (156s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=44: val MacroF1=0.99789 (ep 5, thr 0.480) | uji MacroF1=0.98694 (171s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=45: val MacroF1=0.99789 (ep 2, thr 0.540) | uji MacroF1=0.99217 (125s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=46: val MacroF1=0.99789 (ep 4, thr 0.660) | uji MacroF1=0.99311 (155s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=47: val MacroF1=0.99801 (ep 2, thr 0.320) | uji MacroF1=0.99233 (126s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=48: val MacroF1=0.99836 (ep 8, thr 0.460) | uji MacroF1=0.99250 (214s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=49: val MacroF1=0.99707 (ep 5, thr 0.540) | uji MacroF1=0.99190 (171s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=50: val MacroF1=0.99801 (ep 7, thr 0.600) | uji MacroF1=0.99184 (200s)
+  [A4_budget_kecil] ResNet18 init=source budget=sepertiga replay=0.5 l2sp=0.001 seed=51: val MacroF1=0.99824 (ep 6, thr 0.560) | uji MacroF1=0.99251 (186s)
+=== A4 budget sepertiga: pembanding ===
+  setelan pembanding (Bagian 16/17, tidak dituning ulang): {'DecisionTree': {'criterion': 'entropy', 'max_depth': 20, 'min_samples_leaf': 20}, 'AdaBoost': {'depth': 3, 'learning_rate': 0.5, 'n_estimators': 100}, 'SVM': {'C': 10.0, 'kernel': 'linear'}}
+  [A4] DecisionTree seed=42: val MacroF1=0.99461 | uji MacroF1=0.98293 (11s)
+  [A4] DecisionTree seed=43: val MacroF1=0.99473 | uji MacroF1=0.98296 (10s)
+  [A4] DecisionTree seed=44: val MacroF1=0.99450 | uji MacroF1=0.98279 (10s)
+  [A4] DecisionTree seed=45: val MacroF1=0.99450 | uji MacroF1=0.98291 (10s)
+  [A4] DecisionTree seed=46: val MacroF1=0.99450 | uji MacroF1=0.98283 (10s)
+  [A4] DecisionTree seed=47: val MacroF1=0.99461 | uji MacroF1=0.98283 (10s)
+  [A4] DecisionTree seed=48: val MacroF1=0.99438 | uji MacroF1=0.98272 (10s)
+  [A4] DecisionTree seed=49: val MacroF1=0.99450 | uji MacroF1=0.98284 (10s)
+  [A4] DecisionTree seed=50: val MacroF1=0.99485 | uji MacroF1=0.98291 (10s)
+  [A4] DecisionTree seed=51: val MacroF1=0.99438 | uji MacroF1=0.98274 (10s)
+  [A4] SVM seed=42: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=43: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=44: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=45: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=46: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=47: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=48: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=49: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=50: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] SVM seed=51: val MacroF1=0.99591 | uji MacroF1=0.97143 (8s)
+  [A4] AdaBoost seed=42: val MacroF1=0.99580 | uji MacroF1=0.98119 (348s)
+  [A4] AdaBoost seed=43: val MacroF1=0.99580 | uji MacroF1=0.98119 (383s)
+  [A4] AdaBoost seed=44: val MacroF1=0.99580 | uji MacroF1=0.98119 (381s)
+  [A4] AdaBoost seed=45: val MacroF1=0.99580 | uji MacroF1=0.98120 (385s)
+  [A4] AdaBoost seed=46: val MacroF1=0.99580 | uji MacroF1=0.98119 (453s)
+  [A4] AdaBoost seed=47: val MacroF1=0.99580 | uji MacroF1=0.98119 (437s)
+  [A4] AdaBoost seed=48: val MacroF1=0.99580 | uji MacroF1=0.98119 (432s)
+  [A4] AdaBoost seed=49: val MacroF1=0.99580 | uji MacroF1=0.98119 (448s)
+  [A4] AdaBoost seed=50: val MacroF1=0.99580 | uji MacroF1=0.98119 (489s)
+  [A4] AdaBoost seed=51: val MacroF1=0.99580 | uji MacroF1=0.98119 (481s)
+=== A3 target-only ===
+  [A3_target_only_tuning] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99883 (ep 8, thr 0.260) | uji MacroF1=0.98468 (587s)
+  [A3_target_only_tuning] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99824 (ep 9, thr 0.340) | uji MacroF1=0.98413 (632s)
+  EfficientNet_B0: ft_factor terpilih (validasi) = 0.1
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99883 (ep 14, thr 0.140) | uji MacroF1=0.98186 (853s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99859 (ep 16, thr 0.260) | uji MacroF1=0.98436 (941s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99871 (ep 8, thr 0.160) | uji MacroF1=0.98850 (570s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99824 (ep 5, thr 0.400) | uji MacroF1=0.98397 (431s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99848 (ep 6, thr 0.160) | uji MacroF1=0.98105 (478s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99848 (ep 19, thr 0.360) | uji MacroF1=0.98522 (1082s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99859 (ep 15, thr 0.580) | uji MacroF1=0.98510 (914s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99813 (ep 7, thr 0.280) | uji MacroF1=0.97987 (534s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99859 (ep 9, thr 0.360) | uji MacroF1=0.98684 (628s)
+  [A3_target_only] EfficientNet_B0 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99813 (ep 10, thr 0.500) | uji MacroF1=0.98323 (686s)
+  [A3_target_only_tuning] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99836 (ep 11, thr 0.300) | uji MacroF1=0.98350 (228s)
+  [A3_target_only_tuning] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99836 (ep 16, thr 0.660) | uji MacroF1=0.98015 (338s)
+  MobileNetV3_Small: ft_factor terpilih (validasi) = 0.1
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99801 (ep 5, thr 0.460) | uji MacroF1=0.97855 (160s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99813 (ep 7, thr 0.580) | uji MacroF1=0.97978 (177s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99859 (ep 8, thr 0.380) | uji MacroF1=0.97989 (226s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99824 (ep 5, thr 0.140) | uji MacroF1=0.98024 (172s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99848 (ep 8, thr 0.700) | uji MacroF1=0.98014 (211s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99860 (ep 7, thr 0.220) | uji MacroF1=0.97986 (157s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99767 (ep 4, thr 0.360) | uji MacroF1=0.97766 (125s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99860 (ep 9, thr 0.500) | uji MacroF1=0.98003 (164s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99848 (ep 12, thr 0.300) | uji MacroF1=0.98490 (254s)
+  [A3_target_only] MobileNetV3_Small init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99836 (ep 13, thr 0.220) | uji MacroF1=0.98347 (305s)
+  [A3_target_only_tuning] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99824 (ep 7, thr 0.160) | uji MacroF1=0.98807 (262s)
+  [A3_target_only_tuning] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99871 (ep 6, thr 0.600) | uji MacroF1=0.97972 (244s)
+  ResNet18: ft_factor terpilih (validasi) = 1.0
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99871 (ep 6, thr 0.600) | uji MacroF1=0.97972 (248s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99848 (ep 5, thr 0.300) | uji MacroF1=0.97985 (216s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99801 (ep 4, thr 0.500) | uji MacroF1=0.97986 (194s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99859 (ep 6, thr 0.480) | uji MacroF1=0.98008 (231s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99871 (ep 10, thr 0.340) | uji MacroF1=0.98535 (311s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99895 (ep 3, thr 0.120) | uji MacroF1=0.98428 (173s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99871 (ep 14, thr 0.500) | uji MacroF1=0.98846 (388s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99859 (ep 11, thr 0.320) | uji MacroF1=0.98771 (330s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99848 (ep 9, thr 0.420) | uji MacroF1=0.98889 (291s)
+  [A3_target_only] ResNet18 init=imagenet budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99813 (ep 3, thr 0.420) | uji MacroF1=0.97959 (172s)
+=== A1 ablasi replay / L2-SP ===
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99930 (ep 6, thr 0.380) | uji MacroF1=0.98375 (119s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99895 (ep 13, thr 0.860) | uji MacroF1=0.98948 (199s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99906 (ep 4, thr 0.300) | uji MacroF1=0.98565 (96s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99930 (ep 4, thr 0.120) | uji MacroF1=0.98381 (95s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99918 (ep 6, thr 0.760) | uji MacroF1=0.98917 (120s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99895 (ep 9, thr 0.920) | uji MacroF1=0.98034 (158s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99883 (ep 5, thr 0.800) | uji MacroF1=0.98738 (111s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99859 (ep 8, thr 0.580) | uji MacroF1=0.99330 (140s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99930 (ep 9, thr 0.200) | uji MacroF1=0.99421 (154s)
+  [A1_tanpa_keduanya] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99801 (ep 3, thr 0.300) | uji MacroF1=0.98738 (84s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=42: val MacroF1=0.99918 (ep 8, thr 0.660) | uji MacroF1=0.99313 (319s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=43: val MacroF1=0.99859 (ep 4, thr 0.560) | uji MacroF1=0.99318 (207s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=44: val MacroF1=0.99871 (ep 6, thr 0.320) | uji MacroF1=0.98677 (264s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=45: val MacroF1=0.99918 (ep 7, thr 0.540) | uji MacroF1=0.99292 (289s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=46: val MacroF1=0.99883 (ep 6, thr 0.560) | uji MacroF1=0.98780 (263s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=47: val MacroF1=0.99895 (ep 6, thr 0.780) | uji MacroF1=0.98711 (260s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=48: val MacroF1=0.99895 (ep 7, thr 0.740) | uji MacroF1=0.99319 (292s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=49: val MacroF1=0.99895 (ep 7, thr 0.740) | uji MacroF1=0.98879 (289s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=50: val MacroF1=0.99930 (ep 3, thr 0.300) | uji MacroF1=0.98955 (177s)
+  [A1_replay_saja] MobileNetV3_Small init=source budget=penuh replay=0.5 l2sp=0.0 seed=51: val MacroF1=0.99883 (ep 7, thr 0.780) | uji MacroF1=0.99039 (292s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=42: val MacroF1=0.99930 (ep 9, thr 0.620) | uji MacroF1=0.98807 (205s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=43: val MacroF1=0.99895 (ep 13, thr 0.780) | uji MacroF1=0.99050 (272s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=44: val MacroF1=0.99906 (ep 8, thr 0.420) | uji MacroF1=0.98927 (189s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=45: val MacroF1=0.99918 (ep 4, thr 0.140) | uji MacroF1=0.98247 (124s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=46: val MacroF1=0.99918 (ep 5, thr 0.660) | uji MacroF1=0.98914 (139s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=47: val MacroF1=0.99883 (ep 5, thr 0.240) | uji MacroF1=0.99036 (138s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=48: val MacroF1=0.99871 (ep 7, thr 0.360) | uji MacroF1=0.99309 (169s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=49: val MacroF1=0.99848 (ep 12, thr 0.880) | uji MacroF1=0.98706 (250s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=50: val MacroF1=0.99930 (ep 4, thr 0.200) | uji MacroF1=0.98446 (124s)
+  [A1_l2sp_saja] MobileNetV3_Small init=source budget=penuh replay=0.0 l2sp=0.01 seed=51: val MacroF1=0.99824 (ep 8, thr 0.100) | uji MacroF1=0.98970 (187s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99930 (ep 5, thr 0.640) | uji MacroF1=0.99258 (210s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=43: val MacroF1=0.99906 (ep 1, thr 0.460) | uji MacroF1=0.98689 (133s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=44: val MacroF1=0.99930 (ep 5, thr 0.560) | uji MacroF1=0.98969 (213s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=45: val MacroF1=0.99918 (ep 8, thr 0.940) | uji MacroF1=0.99373 (270s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=46: val MacroF1=0.99918 (ep 3, thr 0.360) | uji MacroF1=0.99345 (174s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=47: val MacroF1=0.99918 (ep 9, thr 0.660) | uji MacroF1=0.98966 (291s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=48: val MacroF1=0.99906 (ep 4, thr 0.700) | uji MacroF1=0.99222 (193s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=49: val MacroF1=0.99918 (ep 3, thr 0.380) | uji MacroF1=0.98549 (174s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=50: val MacroF1=0.99918 (ep 4, thr 0.500) | uji MacroF1=0.98535 (193s)
+  [A1_tanpa_keduanya] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.0 seed=51: val MacroF1=0.99918 (ep 4, thr 0.460) | uji MacroF1=0.99348 (194s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=42: val MacroF1=0.99918 (ep 1, thr 0.360) | uji MacroF1=0.99279 (215s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=43: val MacroF1=0.99871 (ep 3, thr 0.360) | uji MacroF1=0.98958 (288s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=44: val MacroF1=0.99930 (ep 2, thr 0.340) | uji MacroF1=0.99364 (252s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=45: val MacroF1=0.99918 (ep 9, thr 0.400) | uji MacroF1=0.99017 (500s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=46: val MacroF1=0.99906 (ep 1, thr 0.380) | uji MacroF1=0.98944 (216s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=47: val MacroF1=0.99918 (ep 5, thr 0.180) | uji MacroF1=0.99397 (360s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=48: val MacroF1=0.99895 (ep 3, thr 0.600) | uji MacroF1=0.99321 (287s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=49: val MacroF1=0.99918 (ep 5, thr 0.200) | uji MacroF1=0.98987 (360s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=50: val MacroF1=0.99930 (ep 13, thr 0.820) | uji MacroF1=0.99326 (642s)
+  [A1_replay_saja] ResNet18 init=source budget=penuh replay=0.5 l2sp=0.0 seed=51: val MacroF1=0.99895 (ep 6, thr 0.720) | uji MacroF1=0.98960 (394s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=42: val MacroF1=0.99918 (ep 9, thr 0.500) | uji MacroF1=0.98493 (306s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=43: val MacroF1=0.99906 (ep 2, thr 0.440) | uji MacroF1=0.99128 (162s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=44: val MacroF1=0.99918 (ep 1, thr 0.120) | uji MacroF1=0.99099 (140s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=45: val MacroF1=0.99895 (ep 3, thr 0.440) | uji MacroF1=0.99020 (187s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=46: val MacroF1=0.99918 (ep 10, thr 0.620) | uji MacroF1=0.99311 (329s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=47: val MacroF1=0.99883 (ep 8, thr 0.300) | uji MacroF1=0.98843 (281s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=48: val MacroF1=0.99918 (ep 10, thr 0.560) | uji MacroF1=0.99202 (321s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=49: val MacroF1=0.99930 (ep 3, thr 0.240) | uji MacroF1=0.98529 (182s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=50: val MacroF1=0.99895 (ep 11, thr 0.620) | uji MacroF1=0.99220 (349s)
+  [A1_l2sp_saja] ResNet18 init=source budget=penuh replay=0.0 l2sp=0.001 seed=51: val MacroF1=0.99930 (ep 4, thr 0.280) | uji MacroF1=0.99328 (202s)
+SELESAI eksperimen Bagian 20 (658 menit)
+Ringkasan Bagian 20:
+             kelompok                                                   varian  n_seed  test_f1_macro_mean  test_f1_macro_std  test_mcc_mean  test_accuracy_mean
+              kontrol          EfficientNet_B0 | source-only (tanpa fine-tune)      10             0.95154            0.02480        0.90417             0.99001
+              kontrol          EfficientNet_B0 | target-only (ImageNet→target)      10             0.98400            0.00263        0.96849             0.99668
+              kontrol   EfficientNet_B0 | dua tahap, konfigurasi final (paper)      10             0.98829            0.00238        0.97683             0.99759
+              kontrol        MobileNetV3_Small | source-only (tanpa fine-tune)      10             0.97355            0.01861        0.94795             0.99442
+              kontrol        MobileNetV3_Small | target-only (ImageNet→target)      10             0.98045            0.00215        0.96162             0.99592
+              kontrol MobileNetV3_Small | dua tahap, konfigurasi final (paper)      10             0.98995            0.00336        0.98010             0.99794
+              kontrol                 ResNet18 | source-only (tanpa fine-tune)      10             0.98137            0.00666        0.96308             0.99615
+              kontrol                 ResNet18 | target-only (ImageNet→target)      10             0.98338            0.00399        0.96730             0.99655
+              kontrol          ResNet18 | dua tahap, konfigurasi final (paper)      10             0.99041            0.00229        0.98097             0.99804
+              kontrol                          CNN ringan dari nol | dua tahap      10             0.97813            0.00279        0.95715             0.99542
+               ablasi                 MobileNetV3_Small | tanpa replay & L2-SP      10             0.98745            0.00432        0.97522             0.99741
+               ablasi                          MobileNetV3_Small | replay saja      10             0.99028            0.00265        0.98074             0.99801
+               ablasi                           MobileNetV3_Small | L2-SP saja      10             0.98841            0.00309        0.97709             0.99762
+               ablasi               MobileNetV3_Small | replay + L2-SP (final)      10             0.98995            0.00336        0.98010             0.99794
+               ablasi                          ResNet18 | tanpa replay & L2-SP      10             0.99025            0.00335        0.98069             0.99800
+               ablasi                                   ResNet18 | replay saja      10             0.99155            0.00195        0.98322             0.99828
+               ablasi                                    ResNet18 | L2-SP saja      10             0.99017            0.00302        0.98053             0.99799
+               ablasi                        ResNet18 | replay + L2-SP (final)      10             0.99041            0.00229        0.98097             0.99804
+   budget 15% (penuh)                                          EfficientNet_B0      10             0.98829            0.00238        0.97683             0.99759
+budget 5% (sepertiga)                                          EfficientNet_B0      10             0.99061            0.00197        0.98134             0.99808
+   budget 15% (penuh)                                        MobileNetV3_Small      10             0.98995            0.00336        0.98010             0.99794
+budget 5% (sepertiga)                                        MobileNetV3_Small      10             0.99088            0.00289        0.98186             0.99814
+   budget 15% (penuh)                                                 ResNet18      10             0.99041            0.00229        0.98097             0.99804
+budget 5% (sepertiga)                                                 ResNet18      10             0.99175            0.00177        0.98354             0.99832
+   budget 15% (penuh)                                             DecisionTree      10             0.98778            0.00012        0.97578             0.99749
+budget 5% (sepertiga)                                             DecisionTree      10             0.98284            0.00008        0.96596             0.99647
+   budget 15% (penuh)                                                 AdaBoost      10             0.98239            0.00000        0.96533             0.99634
+budget 5% (sepertiga)                                                 AdaBoost      10             0.98120            0.00000        0.96291             0.99610
+   budget 15% (penuh)                                                      SVM      10             0.97444            0.00000        0.94990             0.99463
+budget 5% (sepertiga)                                                      SVM      10             0.97143            0.00000        0.94414             0.99397
+Uji berpasangan:
+                              pertanyaan                                                        A                                                 B  n_seed  selisih_macro_f1_mean    ci95  seed_A_menang  p_wilcoxon
+                manfaat fine-tune target   EfficientNet_B0 | dua tahap, konfigurasi final (paper)   EfficientNet_B0 | source-only (tanpa fine-tune)      10                0.03675 0.01800             10     0.00195
+              manfaat tahap sumber 01-12   EfficientNet_B0 | dua tahap, konfigurasi final (paper)   EfficientNet_B0 | target-only (ImageNet→target)      10                0.00429 0.00346              8     0.02734
+manfaat bobot ImageNet (vs CNN dari nol)   EfficientNet_B0 | dua tahap, konfigurasi final (paper)                   CNN ringan dari nol | dua tahap      10                0.01015 0.00277             10     0.00195
+                manfaat fine-tune target MobileNetV3_Small | dua tahap, konfigurasi final (paper) MobileNetV3_Small | source-only (tanpa fine-tune)      10                0.01640 0.01380              9     0.01367
+              manfaat tahap sumber 01-12 MobileNetV3_Small | dua tahap, konfigurasi final (paper) MobileNetV3_Small | target-only (ImageNet→target)      10                0.00950 0.00331             10     0.00195
+manfaat bobot ImageNet (vs CNN dari nol) MobileNetV3_Small | dua tahap, konfigurasi final (paper)                   CNN ringan dari nol | dua tahap      10                0.01182 0.00356             10     0.00195
+                manfaat fine-tune target          ResNet18 | dua tahap, konfigurasi final (paper)          ResNet18 | source-only (tanpa fine-tune)      10                0.00904 0.00463             10     0.00195
+              manfaat tahap sumber 01-12          ResNet18 | dua tahap, konfigurasi final (paper)          ResNet18 | target-only (ImageNet→target)      10                0.00703 0.00379              9     0.00586
+manfaat bobot ImageNet (vs CNN dari nol)          ResNet18 | dua tahap, konfigurasi final (paper)                   CNN ringan dari nol | dua tahap      10                0.01228 0.00212             10     0.00195
+                        efek replay saja                          MobileNetV3_Small | replay saja          MobileNetV3_Small | tanpa replay & L2-SP      10                0.00284 0.00368              7     0.16016
+                         efek L2-SP saja                           MobileNetV3_Small | L2-SP saja          MobileNetV3_Small | tanpa replay & L2-SP      10                0.00097 0.00411              6     0.55664
+             efek replay + L2-SP (final)               MobileNetV3_Small | replay + L2-SP (final)          MobileNetV3_Small | tanpa replay & L2-SP      10                0.00251 0.00431              7     0.23242
+                        efek replay saja                                   ResNet18 | replay saja                   ResNet18 | tanpa replay & L2-SP      10                0.00130 0.00293              7     0.27539
+                         efek L2-SP saja                                    ResNet18 | L2-SP saja                   ResNet18 | tanpa replay & L2-SP      10               -0.00008 0.00283              3     0.69531
+             efek replay + L2-SP (final)                        ResNet18 | replay + L2-SP (final)                   ResNet18 | tanpa replay & L2-SP      10                0.00016 0.00186              6     0.76953
+         TL vs pembanding pada budget 5%                                          EfficientNet_B0                                      DecisionTree      10                0.00776 0.00142             10     0.00195
+         TL vs pembanding pada budget 5%                                          EfficientNet_B0                                          AdaBoost      10                0.00941 0.00141             10     0.00195
+         TL vs pembanding pada budget 5%                                          EfficientNet_B0                                               SVM      10                0.01918 0.00141             10     0.00195
+         TL vs pembanding pada budget 5%                                        MobileNetV3_Small                                      DecisionTree      10                0.00804 0.00206             10     0.00195
+         TL vs pembanding pada budget 5%                                        MobileNetV3_Small                                          AdaBoost      10                0.00968 0.00207             10     0.00195
+         TL vs pembanding pada budget 5%                                        MobileNetV3_Small                                               SVM      10                0.01945 0.00207             10     0.00195
+         TL vs pembanding pada budget 5%                                                 ResNet18                                      DecisionTree      10                0.00891 0.00126             10     0.00195
+         TL vs pembanding pada budget 5%                                                 ResNet18                                          AdaBoost      10                0.01055 0.00127             10     0.00195
+         TL vs pembanding pada budget 5%                                                 ResNet18                                               SVM      10                0.02032 0.00127             10     0.00195
+Bagian 20 | QUICK=False | latih fine-tune 127,264 (penuh) / 42,421 (sepertiga, 5.00% hari target) | validasi 42,422 | uji 678,746
+  cek kesetaraan finetune20 vs Bagian 12: uji MacroF1 0.98908 vs 0.98908 | kesamaan label 100.0000%
+=== B1 pooled training (Paket B) | latih 554,436 baris = sumber 427,172 + latih target 127,264 ===
+  [B1_pooled] MobileNetV3_Small lr_factor=1.0 seed=42: val MacroF1=0.99918 (ep 10, thr 0.260) | uji MacroF1=0.99355 (659s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=42: val MacroF1=0.99871 (ep 13, thr 0.760) | uji MacroF1=0.99362 (706s)
+  MobileNetV3_Small: faktor lr terpilih (validasi seed 42) = 0.1
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=43: val MacroF1=0.99883 (ep 12, thr 0.840) | uji MacroF1=0.99433 (707s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=44: val MacroF1=0.99871 (ep 11, thr 0.440) | uji MacroF1=0.99415 (704s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=45: val MacroF1=0.99895 (ep 13, thr 0.280) | uji MacroF1=0.99498 (704s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=46: val MacroF1=0.99859 (ep 2, thr 0.700) | uji MacroF1=0.98278 (294s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=47: val MacroF1=0.99895 (ep 10, thr 0.240) | uji MacroF1=0.99362 (658s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=48: val MacroF1=0.99825 (ep 5, thr 0.880) | uji MacroF1=0.98414 (430s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=49: val MacroF1=0.99790 (ep 2, thr 0.600) | uji MacroF1=0.98169 (292s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=50: val MacroF1=0.99883 (ep 12, thr 0.300) | uji MacroF1=0.99530 (702s)
+  [B1_pooled] MobileNetV3_Small lr_factor=0.1 seed=51: val MacroF1=0.99860 (ep 11, thr 0.460) | uji MacroF1=0.99480 (700s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=42: val MacroF1=0.99895 (ep 13, thr 0.540) | uji MacroF1=0.99409 (1182s)
+  [B1_pooled] ResNet18 lr_factor=0.1 seed=42: val MacroF1=0.99836 (ep 10, thr 0.540) | uji MacroF1=0.99112 (1119s)
+  ResNet18: faktor lr terpilih (validasi seed 42) = 1.0
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=43: val MacroF1=0.99895 (ep 7, thr 0.540) | uji MacroF1=0.99260 (882s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=44: val MacroF1=0.99930 (ep 9, thr 0.200) | uji MacroF1=0.99381 (1041s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=45: val MacroF1=0.99895 (ep 8, thr 0.580) | uji MacroF1=0.99438 (989s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=46: val MacroF1=0.99871 (ep 3, thr 0.680) | uji MacroF1=0.98116 (592s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=47: val MacroF1=0.99930 (ep 10, thr 0.220) | uji MacroF1=0.99468 (1157s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=48: val MacroF1=0.99860 (ep 5, thr 0.720) | uji MacroF1=0.98629 (764s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=49: val MacroF1=0.99860 (ep 2, thr 0.580) | uji MacroF1=0.99192 (524s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=50: val MacroF1=0.99895 (ep 6, thr 0.360) | uji MacroF1=0.99361 (855s)
+  [B1_pooled] ResNet18 lr_factor=1.0 seed=51: val MacroF1=0.99848 (ep 4, thr 0.420) | uji MacroF1=0.98691 (701s)
+SELESAI pooled (273 menit)
+Ringkasan pooled:
+             arch                                      varian  n_seed  test_f1_macro_mean  test_mcc_mean  test_accuracy_mean  test_f1_macro_std  test_f1_macro_ci95
+MobileNetV3_Small pooled (ImageNet → sumber+target sekaligus)      10             0.99094        0.98207             0.99814            0.00563             0.00402
+MobileNetV3_Small        dua tahap, konfigurasi final (paper)      10             0.98995        0.98010             0.99794            0.00336             0.00240
+MobileNetV3_Small dua tahap tanpa replay & L2-SP (sequential)      10             0.98745        0.97522             0.99741            0.00432             0.00309
+MobileNetV3_Small               target-only (ImageNet→target)      10             0.98045        0.96162             0.99592            0.00215             0.00154
+         ResNet18 pooled (ImageNet → sumber+target sekaligus)      10             0.99095        0.98205             0.99814            0.00457             0.00327
+         ResNet18        dua tahap, konfigurasi final (paper)      10             0.99041        0.98097             0.99804            0.00229             0.00164
+         ResNet18 dua tahap tanpa replay & L2-SP (sequential)      10             0.99025        0.98069             0.99800            0.00335             0.00239
+         ResNet18               target-only (ImageNet→target)      10             0.98338        0.96730             0.99655            0.00399             0.00285
+Uji berpasangan (A − pooled):
+             arch                                           A                                           B  n_seed  selisih_macro_f1_mean    ci95  seed_A_menang  p_wilcoxon
+MobileNetV3_Small        dua tahap, konfigurasi final (paper) pooled (ImageNet → sumber+target sekaligus)      10               -0.00099 0.00473              3     0.62500
+MobileNetV3_Small dua tahap tanpa replay & L2-SP (sequential) pooled (ImageNet → sumber+target sekaligus)      10               -0.00350 0.00591              3     0.23242
+MobileNetV3_Small               target-only (ImageNet→target) pooled (ImageNet → sumber+target sekaligus)      10               -0.01049 0.00367              0     0.00195
+         ResNet18        dua tahap, konfigurasi final (paper) pooled (ImageNet → sumber+target sekaligus)      10               -0.00054 0.00357              3     0.69531
+         ResNet18 dua tahap tanpa replay & L2-SP (sequential) pooled (ImageNet → sumber+target sekaligus)      10               -0.00069 0.00484              3     0.76953
+         ResNet18               target-only (ImageNet→target) pooled (ImageNet → sumber+target sekaligus)      10               -0.00757 0.00488              2     0.00977
+Bagian 20 | QUICK=False | latih fine-tune 127,264 (penuh) / 42,421 (sepertiga, 5.00% hari target) | validasi 42,422 | uji 678,746
+  cek kesetaraan finetune20 vs Bagian 12: uji MacroF1 0.98908 vs 0.98908 | kesamaan label 100.0000%
+=== B1 pooled training (Paket B) | latih 554,436 baris = sumber 427,172 + latih target 127,264 ===
+  MobileNetV3_Small: faktor lr terpilih (validasi seed 42) = 0.1
+  ResNet18: faktor lr terpilih (validasi seed 42) = 1.0
+  [B1_pooled] EfficientNet_B0 lr_factor=1.0 seed=42: val MacroF1=0.99918 (ep 6, thr 0.420) | uji MacroF1=0.98866 (1899s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=42: val MacroF1=0.99871 (ep 9, thr 0.620) | uji MacroF1=0.99038 (2460s)
+  EfficientNet_B0: faktor lr terpilih (validasi seed 42) = 0.1
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=43: val MacroF1=0.99906 (ep 10, thr 0.460) | uji MacroF1=0.99423 (2441s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=44: val MacroF1=0.99825 (ep 1, thr 0.420) | uji MacroF1=0.98381 (908s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=45: val MacroF1=0.99883 (ep 9, thr 0.780) | uji MacroF1=0.99217 (2251s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=46: val MacroF1=0.99883 (ep 3, thr 0.320) | uji MacroF1=0.99227 (1275s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=47: val MacroF1=0.99813 (ep 2, thr 0.480) | uji MacroF1=0.98505 (1104s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=48: val MacroF1=0.99859 (ep 7, thr 0.340) | uji MacroF1=0.99406 (2028s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=49: val MacroF1=0.99860 (ep 2, thr 0.560) | uji MacroF1=0.98409 (1167s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=50: val MacroF1=0.99871 (ep 6, thr 0.400) | uji MacroF1=0.99316 (1895s)
+  [B1_pooled] EfficientNet_B0 lr_factor=0.1 seed=51: val MacroF1=0.99836 (ep 4, thr 0.500) | uji MacroF1=0.98874 (1528s)
+SELESAI pooled (316 menit)
+Ringkasan pooled:
+             arch                                      varian  n_seed  test_f1_macro_mean  test_mcc_mean  test_accuracy_mean  test_f1_macro_std  test_f1_macro_ci95
+MobileNetV3_Small pooled (ImageNet → sumber+target sekaligus)      10             0.99094        0.98207             0.99814            0.00563             0.00402
+MobileNetV3_Small        dua tahap, konfigurasi final (paper)      10             0.98995        0.98010             0.99794            0.00336             0.00240
+MobileNetV3_Small dua tahap tanpa replay & L2-SP (sequential)      10             0.98745        0.97522             0.99741            0.00432             0.00309
+MobileNetV3_Small               target-only (ImageNet→target)      10             0.98045        0.96162             0.99592            0.00215             0.00154
+         ResNet18 pooled (ImageNet → sumber+target sekaligus)      10             0.99095        0.98205             0.99814            0.00457             0.00327
+         ResNet18        dua tahap, konfigurasi final (paper)      10             0.99041        0.98097             0.99804            0.00229             0.00164
+         ResNet18 dua tahap tanpa replay & L2-SP (sequential)      10             0.99025        0.98069             0.99800            0.00335             0.00239
+         ResNet18               target-only (ImageNet→target)      10             0.98338        0.96730             0.99655            0.00399             0.00285
+  EfficientNet_B0 pooled (ImageNet → sumber+target sekaligus)      10             0.98979        0.97978             0.99791            0.00413             0.00295
+  EfficientNet_B0        dua tahap, konfigurasi final (paper)      10             0.98829        0.97683             0.99759            0.00238             0.00170
+  EfficientNet_B0               target-only (ImageNet→target)      10             0.98400        0.96849             0.99668            0.00263             0.00188
+Uji berpasangan (A − pooled):
+             arch                                           A                                           B  n_seed  selisih_macro_f1_mean    ci95  seed_A_menang  p_wilcoxon
+MobileNetV3_Small        dua tahap, konfigurasi final (paper) pooled (ImageNet → sumber+target sekaligus)      10               -0.00099 0.00473              3     0.62500
+MobileNetV3_Small dua tahap tanpa replay & L2-SP (sequential) pooled (ImageNet → sumber+target sekaligus)      10               -0.00350 0.00591              3     0.23242
+MobileNetV3_Small               target-only (ImageNet→target) pooled (ImageNet → sumber+target sekaligus)      10               -0.01049 0.00367              0     0.00195
+         ResNet18        dua tahap, konfigurasi final (paper) pooled (ImageNet → sumber+target sekaligus)      10               -0.00054 0.00357              3     0.69531
+         ResNet18 dua tahap tanpa replay & L2-SP (sequential) pooled (ImageNet → sumber+target sekaligus)      10               -0.00069 0.00484              3     0.76953
+         ResNet18               target-only (ImageNet→target) pooled (ImageNet → sumber+target sekaligus)      10               -0.00757 0.00488              2     0.00977
+  EfficientNet_B0        dua tahap, konfigurasi final (paper) pooled (ImageNet → sumber+target sekaligus)      10               -0.00151 0.00328              3     0.27539
+  EfficientNet_B0               target-only (ImageNet→target) pooled (ImageNet → sumber+target sekaligus)      10               -0.00579 0.00352              2     0.01367
+=== E ablasi EfficientNet-B0 (menambah komponen) | replay terpilih (validasi 12.1, seed 42): r=0.5, w_t=1.0 | L2-SP terpilih (validasi 12.2, seed 42): lambda=0.001 ===
+  [A1_tanpa_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.0 seed=42: val MacroF1=0.99930 (ep 8, thr 0.340) | uji MacroF1=0.98911 (555s)
+  cek reproduksi dasar EfficientNet-B0 seed 42: uji MacroF1 0.98911 vs Bagian 12 0.98911 | kesamaan label 100.0000% -> dasar = prediksi Bagian 12 (10 seed)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=42: val MacroF1=0.99906 (ep 9, thr 0.820) | uji MacroF1=0.99311 (1043s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=43: val MacroF1=0.99871 (ep 14, thr 0.360) | uji MacroF1=0.99294 (1462s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=44: val MacroF1=0.99883 (ep 5, thr 0.460) | uji MacroF1=0.98785 (712s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=45: val MacroF1=0.99883 (ep 4, thr 0.720) | uji MacroF1=0.99202 (628s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=46: val MacroF1=0.99895 (ep 5, thr 0.540) | uji MacroF1=0.99100 (709s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=47: val MacroF1=0.99895 (ep 6, thr 0.520) | uji MacroF1=0.98312 (792s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=48: val MacroF1=0.99930 (ep 6, thr 0.480) | uji MacroF1=0.99343 (796s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=49: val MacroF1=0.99895 (ep 6, thr 0.360) | uji MacroF1=0.98807 (792s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=50: val MacroF1=0.99918 (ep 4, thr 0.540) | uji MacroF1=0.99344 (627s)
+  [A1_replay_saja] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.0 seed=51: val MacroF1=0.99906 (ep 6, thr 0.600) | uji MacroF1=0.99211 (794s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=42: val MacroF1=0.99918 (ep 8, thr 0.420) | uji MacroF1=0.98771 (609s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=43: val MacroF1=0.99895 (ep 6, thr 0.440) | uji MacroF1=0.99197 (508s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=44: val MacroF1=0.99930 (ep 7, thr 0.260) | uji MacroF1=0.98385 (557s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=45: val MacroF1=0.99930 (ep 9, thr 0.480) | uji MacroF1=0.98850 (659s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=46: val MacroF1=0.99895 (ep 5, thr 0.480) | uji MacroF1=0.98611 (458s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=47: val MacroF1=0.99918 (ep 10, thr 0.580) | uji MacroF1=0.98624 (708s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=48: val MacroF1=0.99930 (ep 6, thr 0.160) | uji MacroF1=0.98961 (508s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=49: val MacroF1=0.99930 (ep 10, thr 0.340) | uji MacroF1=0.98916 (706s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=50: val MacroF1=0.99930 (ep 5, thr 0.360) | uji MacroF1=0.99195 (457s)
+  [A1_l2sp_saja] EfficientNet_B0 init=source budget=penuh replay=0.0 l2sp=0.001 seed=51: val MacroF1=0.99906 (ep 5, thr 0.380) | uji MacroF1=0.98185 (457s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=42: val MacroF1=0.99906 (ep 7, thr 0.340) | uji MacroF1=0.99253 (991s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.01 seed=42: val MacroF1=0.99883 (ep 5, thr 0.220) | uji MacroF1=0.99283 (801s)
+  replay + L2-SP: lambda terpilih (validasi seed 42) = 0.001
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=43: val MacroF1=0.99895 (ep 14, thr 0.220) | uji MacroF1=0.99304 (1662s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=44: val MacroF1=0.99883 (ep 5, thr 0.320) | uji MacroF1=0.98761 (800s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=45: val MacroF1=0.99871 (ep 6, thr 0.600) | uji MacroF1=0.99236 (897s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=46: val MacroF1=0.99859 (ep 7, thr 0.440) | uji MacroF1=0.99138 (992s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=47: val MacroF1=0.99906 (ep 5, thr 0.280) | uji MacroF1=0.98919 (799s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=48: val MacroF1=0.99906 (ep 3, thr 0.440) | uji MacroF1=0.99335 (609s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=49: val MacroF1=0.99918 (ep 5, thr 0.360) | uji MacroF1=0.98996 (798s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=50: val MacroF1=0.99941 (ep 5, thr 0.380) | uji MacroF1=0.99076 (799s)
+  [A1_keduanya] EfficientNet_B0 init=source budget=penuh replay=0.5 l2sp=0.001 seed=51: val MacroF1=0.99824 (ep 11, thr 0.420) | uji MacroF1=0.99025 (1374s)
+SELESAI ablasi EfficientNet-B0 (418 menit)
+Ringkasan ablasi EfficientNet-B0:
+           arch                                              varian  n_seed  test_f1_macro_mean  test_mcc_mean  test_accuracy_mean  test_f1_macro_std  test_f1_macro_ci95
+EfficientNet_B0 dua tahap, konfigurasi final (tanpa replay & L2-SP)      10             0.98829        0.97683             0.99759            0.00238             0.00170
+EfficientNet_B0                           + replay (r=0.5, w_t=1.0)      10             0.99071        0.98157             0.99810            0.00337             0.00241
+EfficientNet_B0                              + L2-SP (lambda=0.001)      10             0.98770        0.97567             0.99747            0.00327             0.00234
+EfficientNet_B0     + replay + L2-SP (r=0.5, w_t=1.0, lambda=0.001)      10             0.99104        0.98219             0.99817            0.00184             0.00132
+Uji berpasangan (varian - dasar):
+           arch                                               A                                                   B  n_seed  selisih_macro_f1_mean    ci95  seed_A_menang  p_wilcoxon
+EfficientNet_B0                       + replay (r=0.5, w_t=1.0) dua tahap, konfigurasi final (tanpa replay & L2-SP)      10                0.00242 0.00273              8     0.16016
+EfficientNet_B0                          + L2-SP (lambda=0.001) dua tahap, konfigurasi final (tanpa replay & L2-SP)      10               -0.00059 0.00282              4     0.62500
+EfficientNet_B0 + replay + L2-SP (r=0.5, w_t=1.0, lambda=0.001) dua tahap, konfigurasi final (tanpa replay & L2-SP)      10                0.00276 0.00162              8     0.01367
